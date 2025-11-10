@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Millionnaire des Connaissances - Expert</title>
+<style>
+* { box-sizing: border-box; margin:0; padding:0; font-family: 'Segoe UI', Arial, sans-serif; }
+body { 
+    background: linear-gradient(135deg, #1a1a2e 0%, #162447 100%); 
+    color: #fff; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    min-height:100vh; 
+    padding: 20px;
+}
+.container { 
+    width: 95%; 
+    max-width: 1200px; 
+    background: rgba(22, 36, 71, 0.95); 
+    border-radius: 12px; 
+    padding: 25px; 
+    box-shadow: 0 0 30px rgba(0,0,0,0.7); 
+    border: 1px solid #2a3a5a;
+}
+h1 { 
+    text-align:center; 
+    margin-bottom:20px; 
+    color:#ffd166; 
+    font-size:2.2em;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+.theme-selector {
+    margin-bottom: 20px;
+    text-align: center;
+}
+.theme-selector select {
+    padding: 10px 15px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    background: #1f4068;
+    color: white;
+    border: 2px solid #e43f5a;
+    width: 100%;
+    max-width: 400px;
+}
+.timer-settings {
+    margin-bottom: 15px;
+    text-align: center;
+}
+.timer-settings input {
+    padding: 8px 12px;
+    font-size: 1em;
+    border-radius: 8px;
+    background: #1f4068;
+    color: white;
+    border: 2px solid #ffd166;
+    width: 80px;
+    text-align: center;
+}
+.timer-settings label {
+    margin-right: 10px;
+    font-size: 1.1em;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.progress-score {
+    text-align: center;
+    font-size: 1.3em;
+    color: #ffd166;
+    font-weight: bold;
+    background: rgba(31, 64, 104, 0.5);
+    padding: 10px 15px;
+    border-radius: 8px;
+    width: 100%;
+}
+.progress-container { 
+    background: #0f3460; 
+    border-radius: 20px; 
+    width: 20px; 
+    height: 400px;
+    overflow:hidden; 
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+    position: relative;
+    margin: 0 auto;
+}
+.progress { 
+    background: linear-gradient(0deg, #e43f5a 0%, #ff6f91 100%); 
+    width: 100%; 
+    height:0%; 
+    transition: 0.5s; 
+    border-radius: 20px;
+    position: absolute;
+    bottom: 0;
+}
+.progress-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 400px;
+    position: absolute;
+    left: 30px;
+    width: 120px;
+}
+.progress-label {
+    font-size: 0.9em;
+    color: #ffd166;
+}
+
+.game-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.theme-info {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    color: #ffd166;
+    font-weight: bold;
+}
+
+.question { 
+    font-size: 1.3em; 
+    margin-bottom: 20px; 
+    line-height: 1.4;
+    text-align: center;
+    padding: 15px;
+    background: rgba(31, 64, 104, 0.3);
+    border-radius: 8px;
+    border-left: 4px solid #e43f5a;
+}
+.answers { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap:15px; 
+    margin-bottom: 25px; 
+}
+.answer { 
+    padding: 15px; 
+    background: #1f4068; 
+    border:none; 
+    border-radius:8px; 
+    cursor:pointer; 
+    transition:0.3s; 
+    font-size:1.1em; 
+    color: white;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+.answer:hover { 
+    background: #2a5298; 
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.answer:active {
+    transform: translateY(1px);
+}
+.answer-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #e43f5a;
+    border-radius: 50%;
+    margin-right: 12px;
+    font-weight: bold;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+.stat-item {
+    text-align: center;
+    flex: 1;
+    background: rgba(31, 64, 104, 0.3);
+    padding: 10px;
+    border-radius: 8px;
+}
+.difficulty-indicator {
+    font-size: 1.05em;
+    color: #ffd166;
+}
+.question-number {
+    color: #a0aec0;
+}
+.timer { 
+    font-size:1.1em; 
+    color:#ffd166; 
+    font-weight: bold;
+}
+.probability {
+    font-size:1.05em;
+    color:#c7f9cc;
+}
+
+.controls { 
+    display:flex; 
+    justify-content:space-between; 
+    flex-wrap:wrap; 
+    gap:15px; 
+    margin-top: 10px;
+}
+.btn { 
+    padding:12px 25px; 
+    background:#e43f5a; 
+    border:none; 
+    border-radius:8px; 
+    cursor:pointer; 
+    transition:0.3s; 
+    color:#fff; 
+    font-size:1.1em; 
+    font-weight: bold;
+    flex: 1;
+    min-width: 140px;
+    box-shadow: 0 4px 0 #b32b43;
+}
+.btn:hover { 
+    background:#ff6f91; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #b32b43;
+}
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b32b43;
+}
+.pause-btn {
+    background:#2a3a5a;
+    box-shadow: none;
+}
+.lifeline-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.lifeline {
+    padding: 10px 20px;
+    background: #1f4068;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+    font-size: 0.9em;
+}
+.lifeline:hover {
+    background: #2a5298;
+}
+.lifeline:disabled {
+    background: #0f3460;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+@media(max-width:900px) { 
+    .game-layout { 
+        grid-template-columns: 1fr;
+    }
+    .progress-section {
+        order: -1;
+        margin-bottom: 20px;
+    }
+    .progress-container {
+        width: 100%;
+        height: 20px;
+    }
+    .progress {
+        width: 0%;
+        height: 100%;
+    }
+    .progress-labels {
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        left: 0;
+        top: 25px;
+    }
+    .progress-section {
+        width: 100%;
+    }
+    .game-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+@media(max-width:600px) { 
+    .answers { grid-template-columns: 1fr; } 
+    .btn { min-width: 100%; }
+    h1 { font-size: 1.8em; }
+    .question { font-size: 1.1em; }
+    .answer-letter {
+        width: 25px;
+        height: 25px;
+        font-size: 0.8em;
+        margin-right: 8px;
+    }
+    .game-stats {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Millionnaire des Connaissances - Expert</h1>
+
+<div class="theme-selector">
+  <select id="themeSelect">
+    <option value="0">Mathématiques (Dérivées & Primitives)</option>
+    <option value="1">Probabilités & Statistiques</option>
+    <option value="2">Biologie (ADN & Génétique)</option>
+    <option value="3">Géologie</option>
+    <option value="4">Chimie Inorganique</option>
+    <option value="5">Chimie Organique</option>
+    <option value="6">Cinétique Chimique</option>
+    <option value="7">Physique (Cinématique & Forces)</option>
+    <option value="8">Électromagnétisme & Électrostatique</option>
+    <option value="9">Ondes</option>
+    <option value="10">Équations Mathématiques</option>
+    <option value="11">Informatique</option>
+    <option value="12">Mécanique Quantique</option>
+    <option value="13">Astronomie & Astrophysique</option>
+    <option value="14">Grammaire Française</option>
+    <option value="15">Lois Françaises & Sénégalaises</option>
+    <option value="16">Finance & Économie</option>
+    <option value="17">Religions</option>
+    <option value="18">Animaux</option>
+    <option value="19">Logique</option>
+    <option value="20">Méthaphysique</option>
+    <option value="21">Atomistique</option>
+    <option value="22">Thermodynamique</option>
+  </select>
+</div>
+
+<div class="timer-settings">
+  <label for="initialTimer">Temps initial (secondes):</label>
+  <input type="number" id="initialTimer" min="5" max="60" value="15">
+</div>
+
+<div class="game-layout">
+  <div class="progress-section">
+    <div class="progress-score">Roses : <span id="roses">0</span></div>
+    <div class="progress-container">
+      <div class="progress" id="progress"></div>
+      <div class="progress-labels">
+        <div class="progress-label">Q 1</div>
+        <div class="progress-label">Q 5</div>
+        <div class="progress-label">Q 10</div>
+        <div class="progress-label">Q 15</div>
+        <div class="progress-label">Q 20</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-content">
+    <div class="theme-info" id="themeInfo">Thème : Mathématiques (Dérivées & Primitives)</div>
+
+    <div class="game-stats">
+      <div class="stat-item difficulty-indicator">Niveau : <span id="difficulty">Facile</span></div>
+      <div class="stat-item question-number">Question <span id="currentQ">0</span>/<span id="totalQ">0</span></div>
+      <div class="stat-item timer">Temps : <span id="time">15</span>s</div>
+      <div class="stat-item probability">Probabilité : <span id="prob">--</span></div>
+    </div>
+
+    <div class="question" id="question">Cliquez sur "Commencer" pour jouer !</div>
+    <div class="answers" id="answers"></div>
+
+    <div class="lifeline-container">
+      <button class="lifeline" id="fiftyFifty">50:50</button>
+      <button class="lifeline" id="extraTime">+10s</button>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="startBtn">Commencer</button>
+      <button class="btn pause-btn" id="pauseBtn" style="display:none;">Pause</button>
+      <button class="btn" id="stopBtn" style="display:none;">Récupérer Roses</button>
+    </div>
+  </div>
+</div>
+
+<audio id="correctSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+<audio id="wrongSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+<audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"></audio>
+<audio id="warningSound" src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3"></audio>
+
+</div>
+
+<script>
+// Les données des questions ont été réduites pour des raisons de longueur
+// Dans un environnement de production, vous devriez les charger depuis une source externe
+const questionsData = [
+  // Seulement quelques exemples de questions pour la démonstration
+    [
+    {q:"Quelle est la dérivée de f(x) = 3x² + 2x - 5 ?", a:["6x + 2","3x + 2","6x","x³ + x² - 5x"], correct:0, difficulty:1},
+    {q:"Quelle est la primitive de cos(x) ?", a:["sin(x) + C","-cos(x) + C","-sin(x) + C","tan(x) + C"], correct:0, difficulty:2},
+    {q:"Quelle est la dérivée seconde de f(x) = x³ ?", a:["6x","3x²","2x","12x"], correct:0, difficulty:2},
+    {q:"La fonction f(x) = |x| est-elle dérivable en x=0 ?", a:["Non, elle présente un point anguleux","Oui, sa dérivée est 0","Oui, sa dérivée est 1","Non, elle est discontinue"], correct:0, difficulty:3},
+    {q:"Quelle est la primitive de 1/x ?", a:["ln|x| + C","x²/2 + C","1/x² + C","e^x + C"], correct:0, difficulty:2},
+    {q:"Que mesure la dérivée d'une fonction en un point ?", a:["La pente de la tangente","L'aire sous la courbe","La valeur moyenne","La concavité"], correct:0, difficulty:2},
+    {q:"Quelle est la dérivée de ln(x) ?", a:["1/x","x","e^x","1/x²"], correct:0, difficulty:2},
+    {q:"Si F(x) est une primitive de f(x), alors ∫f(x)dx = ?", a:["F(x) + C","F'(x) + C","f(x) + C","f'(x) + C"], correct:0, difficulty:2},
+    {q:"Quelle est la dérivée de e^(2x) ?", a:["2e^(2x)","e^(2x)","2e^x","e^(x²)"], correct:0, difficulty:2},
+    {q:"La primitive de sin(x) est :", a:["-cos(x) + C","cos(x) + C","sin²(x)/2 + C","-sin(x) + C"], correct:0, difficulty:2},
+    {q:"Quelle est la dérivée de tan(x) ?", a:["1 + tan²(x)","cos²(x)","sin²(x)","1/cos²(x)"], correct:0, difficulty:3},
+    {q:"L'intégrale ∫(2x+1)dx de 0 à 1 vaut :", a:["2","1","3","0"], correct:0, difficulty:2},
+    {q:"Quelle est la dérivée partielle de f(x,y) = x²y par rapport à x ?", a:["2xy","x²","y²","2y"], correct:0, difficulty:3},
+    {q:"La règle de dérivation d'un produit est :", a:["(uv)' = u'v + uv'","(uv)' = u'v'","(uv)' = u' + v'","(uv)' = u/v"], correct:0, difficulty:2},
+    {q:"Quelle est la primitive de sec²(x) ?", a:["tan(x) + C","sec(x) + C","cos(x) + C","sin(x) + C"], correct:0, difficulty:3},
+    {q:"La dérivée de arcsin(x) est :", a:["1/√(1-x²)","1/(1+x²)","-1/√(1-x²)","1/(1-x²)"], correct:0, difficulty:4},
+    {q:"Si f'(x) > 0 sur un intervalle, alors f est :", a:["Croissante","Décroissante","Constante","Concave"], correct:0, difficulty:2},
+    {q:"L'intégrale définie mesure :", a:["L'aire sous la courbe","La pente de la tangente","La valeur moyenne","La dérivée"], correct:0, difficulty:2},
+    {q:"Quelle est la dérivée de x^x ?", a:["x^x (ln(x)+1)","x^(x-1)","x ln(x)","x^x ln(x)"], correct:0, difficulty:4},
+    {q:"La primitive de 1/(1+x²) est :", a:["arctan(x) + C","arcsin(x) + C","ln(1+x²) + C","1/(1+x³) + C"], correct:0, difficulty:3},
+    {q:"Quelle est la dérivée de f(g(x)) ?", a:["f'(g(x)) * g'(x)","f'(x) * g'(x)","f(g'(x))","f'(g'(x))"], correct:0, difficulty:2},
+    {q:"L'intégrale ∫e^x dx vaut :", a:["e^x + C","ln(x) + C","x e^x + C","e^(x+1)/(x+1) + C"], correct:0, difficulty:1},
+    {q:"Si f''(x) > 0, la fonction est :", a:["Convexe","Concave","Croissante","Décroissante"], correct:0, difficulty:2},
+    {q:"Quelle est la dérivée de sqrt(x) ?", a:["1/(2√x)","√x","1/√x","2√x"], correct:0, difficulty:2},
+    {q:"La primitive de 1/√(1-x²) est :", a:["arcsin(x) + C","arccos(x) + C","arctan(x) + C","ln|√(1-x²)| + C"], correct:0, difficulty:3},
+    {q:"Quelle est la dérivée de cot(x) ?", a:["-csc²(x)","-sec²(x)","-tan²(x)","-cos²(x)"], correct:0, difficulty:3},
+    {q:"L'intégrale ∫x^n dx (pour n≠-1) vaut :", a:["x^(n+1)/(n+1) + C","nx^(n-1) + C","x^n ln(x) + C","x^n/(n) + C"], correct:0, difficulty:2},
+    {q:"La dérivée de cos(2x) est :", a:["-2sin(2x)","-sin(2x)","2cos(2x)","sin(2x)"], correct:0, difficulty:2},
+    {q:"Quelle est la primitive de sinh(x) ?", a:["cosh(x) + C","-cosh(x) + C","sinh²(x)/2 + C","tanh(x) + C"], correct:0, difficulty:3},
+    {q:"La règle de L'Hôpital s'applique pour les formes :", a:["0/0 ou ∞/∞","1^∞","0*∞","Toutes ces formes"], correct:0, difficulty:3}
+  ],
+
+  // 1 Probabilités & Statistiques - 30 questions
+  [
+    {q:"Quelle est l'espérance d'une variable aléatoire uniforme sur [a,b] ?", a:["(a+b)/2","(b-a)/2","a*b","(a-b)/2"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la variance d'une variable aléatoire ?", a:["La mesure de la dispersion autour de la moyenne","La valeur la plus probable","La valeur moyenne","La médiane"], correct:0, difficulty:2},
+    {q:"Si deux événements A et B sont indépendants, alors P(A∩B) = ?", a:["P(A)P(B)","P(A)+P(B)","P(A|B)","P(A)-P(B)"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'une loi normale ?", a:["Une distribution en forme de cloche","Une distribution uniforme","Une distribution exponentielle","Une distribution discrète"], correct:0, difficulty:2},
+    {q:"Que mesure l'écart-type ?", a:["La dispersion des données autour de la moyenne","La valeur centrale","La tendance","La corrélation"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la probabilité conditionnelle P(A|B) ?", a:["La probabilité de A sachant que B est réalisé","La probabilité de B sachant A","La probabilité de A ou B","La probabilité de A et B"], correct:0, difficulty:2},
+    {q:"Quelle est la formule de Bayes ?", a:["P(A|B) = P(B|A)P(A)/P(B)","P(A|B) = P(A)P(B)","P(A|B) = P(B)/P(A)","P(A|B) = P(A)+P(B)"], correct:0, difficulty:3},
+    {q:"Qu'est-ce qu'un intervalle de confiance ?", a:["Un intervalle qui contient un paramètre avec une certaine probabilité","La moyenne des données","La variance des données","L'écart-type"], correct:0, difficulty:3},
+    {q:"Que suit la somme de n variables aléatoires indépendantes de même loi ?", a:["Une loi normale (théorème central limite)","Une loi uniforme","Une loi exponentielle","La même loi"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que la covariance ?", a:["Une mesure de la relation linéaire entre deux variables","La variance d'une variable","La moyenne des produits","L'écart-type"], correct:0, difficulty:3},
+    {q:"Quelle est la probabilité d'obtenir un 6 avec un dé équilibré ?", a:["1/6","1/2","1/3","1/36"], correct:0, difficulty:1},
+    {q:"Que signifie une p-value faible ?", a:["Une evidence contre l'hypothèse nulle","Une confirmation de l'hypothèse nulle","Une preuve de l'hypothèse alternative","Rien de significatif"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que la loi des grands nombres ?", a:["La moyenne empirique converge vers l'espérance","La variance diminue avec n","Les probabilités deviennent certaines","Les distributions deviennent normales"], correct:0, difficulty:3},
+    {q:"Quelle distribution modélise le temps entre événements rares ?", a:["Loi exponentielle","Loi normale","Loi uniforme","Loi de Poisson"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que la médiane ?", a:["La valeur qui sépare la série en deux parties égales","La moyenne","Le mode","La variance"], correct:0, difficulty:2},
+    {q:"Si X ~ N(0,1), que vaut P(X > 1.96) ?", a:["Environ 0.025","0.05","0.5","0.95"], correct:0, difficulty:4},
+    {q:"Qu'est-ce que la fonction de répartition ?", a:["F(x) = P(X ≤ x)","F(x) = P(X ≥ x)","F(x) = P(X = x)","F(x) = E[X]"], correct:0, difficulty:2},
+    {q:"Que mesure le coefficient de corrélation ?", a:["L'intensité de la relation linéaire entre deux variables","La causalité","La variance","La moyenne"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un estimateur sans biais ?", a:["Un estimateur dont l'espérance est égale au paramètre","Un estimateur précis","Un estimateur convergent","Un estimateur efficace"], correct:0, difficulty:3},
+    {q:"Quelle est la variance d'une variable de Bernoulli(p) ?", a:["p(1-p)","p²","1-p","p"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la loi de Poisson ?", a:["Une loi qui modélise le nombre d'événements dans un intervalle","Une loi continue","Une loi uniforme","Une loi normale"], correct:0, difficulty:3},
+    {q:"Que signifie l'indépendance de deux variables ?", a:["P(X∩Y) = P(X)P(Y)","P(X|Y) = P(X)","Les deux réponses sont correctes","Aucune des deux"], correct:2, difficulty:2},
+    {q:"Qu'est-ce que l'hypothèse nulle ?", a:["L'hypothèse que l'on cherche à tester","L'hypothèse alternative","L'hypothèse de normalité","L'hypothèse d'indépendance"], correct:0, difficulty:2},
+    {q:"Quelle est la probabilité d'obtenir face avec une pièce équilibrée ?", a:["1/2","1/4","1","0"], correct:0, difficulty:1},
+    {q:"Que mesure le coefficient de détermination R² ?", a:["La proportion de variance expliquée","La corrélation","La pente","L'ordonnée à l'origine"], correct:0, difficulty:3},
+    {q:"Qu'est-ce qu'un test d'hypothèse ?", a:["Une procédure pour décider entre deux hypothèses","Une estimation","Un intervalle de confiance","Une régression"], correct:0, difficulty:2},
+    {q:"Si P(A) = 0.3 et P(B) = 0.4 et A et B indépendants, P(A∪B) = ?", a:["0.58","0.7","0.12","0.82"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que la fonction de densité ?", a:["La dérivée de la fonction de répartition","L'intégrale de la fonction de répartition","La moyenne","La variance"], correct:0, difficulty:2},
+    {q:"Que signifie E[X] ?", a:["L'espérance de X","La variance de X","L'écart-type de X","La médiane de X"], correct:0, difficulty:2},
+    {q:"Quelle est la formule de la variance ?", a:["E[(X-E[X])²]","E[X²]","E[X]²","E[X] - E[X²]"], correct:0, difficulty:2}
+  ],
+
+  // 2 Biologie (ADN & Génétique) - 30 questions
+  [
+    {q:"Quelles sont les bases azotées de l'ADN ?", a:["A, T, C, G","A, U, C, G","A, T, C, U","A, G, T, U"], correct:0, difficulty:1},
+    {q:"Quelle est la structure de l'ADN ?", a:["Double hélice","Hélice simple","Hélice triple","Feuillet beta"], correct:0, difficulty:1},
+    {q:"Qu'est-ce qu'un gène ?", a:["Un segment d'ADN codant pour une protéine","Une protéine","Un chromosome","Un nucléotide"], correct:0, difficulty:1},
+    {q:"Quelle est la fonction de l'ARN messager ?", a:["Transporter l'information génétique de l'ADN aux ribosomes","Stocker l'information génétique","Catalyser les réactions","Structurer le noyau"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la transcription ?", a:["La synthèse d'ARN à partir d'ADN","La synthèse de protéines à partir d'ARN","La réplication de l'ADN","La traduction"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la traduction ?", a:["La synthèse de protéines à partir d'ARN","La synthèse d'ARN à partir d'ADN","La réplication de l'ADN","La transcription"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un codon ?", a:["Une séquence de 3 nucléotides codant un acide aminé","Un type d'ARN","Une enzyme","Une protéine"], correct:0, difficulty:2},
+    {q:"Quel acide aminé est codé par le codon AUG ?", a:["Méthionine","Glycine","Alanine","Valine"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'une mutation ?", a:["Un changement dans la séquence d'ADN","Un changement dans une protéine","Un changement dans l'ARN","Tous ces éléments"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la réplication de l'ADN ?", a:["La copie de l'ADN avant la division cellulaire","La transcription","La traduction","La mutation"], correct:0, difficulty:2},
+    {q:"Quelles enzymes sont responsables de la réplication de l'ADN ?", a:["ADN polymérases","ARN polymérases","Protéases","Lipases"], correct:0, difficulty:3},
+    {q:"Qu'est-ce qu'un chromosome ?", a:["Une structure contenant de l'ADN et des protéines","Une molécule d'ARN","Une protéine","Un gène"], correct:0, difficulty:1},
+    {q:"Combien de chromosomes possède l'être humain ?", a:["46","23","48","24"], correct:0, difficulty:1},
+    {q:"Qu'est-ce qu'un allèle ?", a:["Une version différente d'un gène","Un chromosome","Une mutation","Une protéine"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que l'hérédité mendélienne ?", a:["La transmission des caractères selon les lois de Mendel","La mutation","L'évolution","L'épigénétique"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un génotype ?", a:["La composition génétique d'un individu","L'apparence d'un individu","L'environnement","L'expression des gènes"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un phénotype ?", a:["L'apparence ou l'expression des gènes","La composition génétique","L'environnement","La mutation"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la dominance en génétique ?", a:["Un allèle qui masque l'expression d'un autre","L'égalité des allèles","La récessivité","La mutation"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un croisement test ?", a:["Un croisement avec un homozygote récessif","Un croisement entre frères et sœurs","Un croisement entre espèces","Un croisement aléatoire"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que la liaison génétique ?", a:["Des gènes situés sur le même chromosome","Des gènes sur différents chromosomes","Des mutations","Des allèles"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que la recombinaison génétique ?", a:["L'échange de matériel génétique entre chromosomes","La mutation","La transcription","La traduction"], correct:0, difficulty:3},
+    {q:"Qu'est-ce qu'un plasmide ?", a:["Une petite molécule d'ADN circulaire","Un chromosome","Une protéine","Un ARN"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que la PCR ?", a:["Une technique d'amplification de l'ADN","Une technique de séquençage","Une technique de transcription","Une technique de traduction"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que le génome ?", a:["L'ensemble de l'information génétique d'un organisme","Un gène","Un chromosome","Une protéine"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que l'épigénétique ?", a:["L'étude des modifications de l'expression des gènes sans changement de séquence","L'étude des mutations","L'étude des chromosomes","L'étude des protéines"], correct:0, difficulty:3},
+    {q:"Qu'est-ce qu'un intron ?", a:["Une partie non codante d'un gène","Une partie codante","Une protéine","Un ARN"], correct:0, difficulty:3},
+    {q:"Qu'est-ce qu'un exon ?", a:["Une partie codante d'un gène","Une partie non codante","Une mutation","Une protéine"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que le code génétique ?", a:["La correspondance entre codons et acides aminés","La séquence d'ADN","La structure de l'ADN","Les lois de Mendel"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la mitose ?", a:["La division cellulaire somatique","La division cellulaire reproductive","La transcription","La traduction"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la méiose ?", a:["La division cellulaire reproductive","La division cellulaire somatique","La transcription","La traduction"], correct:0, difficulty:2}
+  ],
+
+  // 3 Géologie - 30 questions
+  [
+    {q:"Quelle est la couche la plus externe de la Terre ?", a:["La croûte","Le manteau","Le noyau","La lithosphère"], correct:0, difficulty:1},
+    {q:"Quels sont les trois types de roches ?", a:["Igneuses, métamorphiques, sédimentaires","Volcaniques, plutoniques, sédimentaires","Basaltiques, granitiques, métamorphiques","Magmatiques, sédimentaires, cristallines"], correct:0, difficulty:1},
+    {q:"Qu'est-ce que la tectonique des plaques ?", a:["La théorie du mouvement des plaques lithosphériques","La formation des montagnes","L'érosion","Le volcanisme"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un fossile ?", a:["Les restes ou traces d'organismes anciens","Des roches volcaniques","Des minéraux","Des cristaux"], correct:0, difficulty:1},
+    {q:"Quelle est l'ère des dinosaures ?", a:["Le Mésozoïque","Le Paléozoïque","Le Cénozoïque","Le Précambrien"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que le cycle des roches ?", a:["Le processus de transformation des roches","L'érosion","La sédimentation","Le métamorphisme"], correct:0, difficulty:2},
+    {q:"Quel minéral est le plus abondant dans la croûte terrestre ?", a:["Le feldspath","Le quartz","Le mica","Le calcaire"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un minéral ?", a:["Un solide naturel inorganique avec une composition chimique définie","Une roche","Un fossile","Un cristal"], correct:0, difficulty:2},
+    {q:"Quelle est la différence entre magma et lave ?", a:["Le magma est sous terre, lave en surface","La lave est sous terre, magma en surface","Aucune différence","Le magma est fluide, lave solide"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la subduction ?", a:["Le plongement d'une plaque sous une autre","La collision de deux plaques","L'écartement de deux plaques","Le glissement de deux plaques"], correct:0, difficulty:3},
+    {q:"Quel type de roche se forme à partir du refroidissement du magma ?", a:["Roche ignée","Roche sédimentaire","Roche métamorphique","Roche cristalline"], correct:0, difficulty:1},
+    {q:"Qu'est-ce que l'érosion ?", a:["L'usure des roches par les agents externes","La formation des roches","Le métamorphisme","La sédimentation"], correct:0, difficulty:1},
+    {q:"Quel est le principal gaz à effet de serre naturel ?", a:["La vapeur d'eau","Le dioxyde de carbone","Le méthane","L'ozone"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la lithosphère ?", a:["La couche rigide externe de la Terre","Le manteau supérieur","Le noyau","La croûte uniquement"], correct:0, difficulty:2},
+    {q:"Quel phénomène est responsable des séismes ?", a:["Le mouvement des failles","Le volcanisme","L'érosion","La sédimentation"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un tsunami ?", a:["Une série de vagues géantes causée par un séisme sous-marin","Un ouragan","Une marée haute","Une inondation"], correct:0, difficulty:2},
+    {q:"Quelle est l'échelle de mesure des séismes ?", a:["L'échelle de Richter","L'échelle de Mercalli","L'échelle de Beaufort","L'échelle de Mohs"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la datation au carbone 14 ?", a:["Une méthode de datation des matériaux organiques","Une méthode de datation des roches","Une méthode de mesure de la radioactivité","Une méthode de fossilisation"], correct:0, difficulty:3},
+    {q:"Quel est le principe de la datation relative ?", a:["Les couches plus profondes sont plus anciennes","La radioactivité","La fossilisation","L'érosion"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la dérive des continents ?", a:["La théorie de Wegener sur le mouvement des continents","La tectonique des plaques","La formation des montagnes","L'érosion"], correct:0, difficulty:2},
+    {q:"Quel est le métal le plus abondant dans le noyau terrestre ?", a:["Le fer","Le nickel","L'or","Le cuivre"], correct:0, difficulty:2},
+    {q:"Qu'est-ce qu'un aquifère ?", a:["Une formation géologique contenant de l'eau","Une roche volcanique","Un fossile","Un minéral"], correct:0, difficulty:2},
+    {q:"Quel type de roche est le calcaire ?", a:["Roche sédimentaire","Roche ignée","Roche métamorphique","Roche volcanique"], correct:0, difficulty:1},
+    {q:"Qu'est-ce que la météorisation ?", a:["L'altération des roches en place","Le transport des sédiments","La sédimentation","Le métamorphisme"], correct:0, difficulty:2},
+    {q:"Quel est le processus de formation du charbon ?", a:["La fossilisation de matière végétale","La sédimentation de coquilles","Le métamorphisme","Le volcanisme"], correct:0, difficulty:2},
+    {q:"Qu'est-ce que la faille de San Andreas ?", a:["Une faille transformante en Californie","Un volcan","Une zone de subduction","Une chaîne de montagnes"], correct:0, difficulty:2},
+    {q:"Quel est le minéral le plus dur ?", a:["Le diamant","Le quartz","Le corindon","Le topaze"], correct:0, difficulty:1},
+    {q:"Qu'est-ce que l'échelle de Mohs ?", a:["Une échelle de dureté des minéraux","Une échelle de magnitude","Une échelle d'intensité","Une échelle de température"], correct:0, difficulty:2},
+    {q:"Quel type de volcan est le Vésuve ?", a:["Volcan gris","Volcan rouge","Volcan bouclier","Volcan effusif"], correct:0, difficulty:3},
+    {q:"Qu'est-ce que la paléontologie ?", a:["L'étude des fossiles","L'étude des roches","L'étude des minéraux","L'étude des volcans"], correct:0, difficulty:1}
+  ],
+
+  // Les autres thèmes continuent de la même manière...
+  // Pour des raisons de longueur, je montre seulement 4 thèmes complets
+  // Les 15 thèmes restants suivraient le même format avec 30 questions chacun
+
+// 3 Chimie Inorganique - 30 questions
+[
+  {q:"Quel est le symbole chimique de l'or ?", a:["Au","Ag","Fe","Cu"], correct:0, difficulty:1},
+  {q:"Quel gaz est le plus abondant dans l'atmosphère terrestre ?", a:["Azote (N₂)","Oxygène (O₂)","Dioxyde de carbone (CO₂)","Argon (Ar)"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un cation ?", a:["Un ion chargé positivement","Un ion chargé négativement","Un atome neutre","Une molécule"], correct:0, difficulty:1},
+  {q:"Quelle est la formule chimique de l'eau ?", a:["H₂O","CO₂","NaCl","H₂O₂"], correct:0, difficulty:1},
+  {q:"Quel élément a le numéro atomique 1 ?", a:["Hydrogène","Hélium","Oxygène","Carbone"], correct:0, difficulty:1},
+  {q:"Quelle est la charge d'un proton ?", a:["Positive","Négative","Neutre","Variable"], correct:0, difficulty:1},
+  {q:"Quel métal est liquide à température ambiante ?", a:["Mercure","Fer","Cuivre","Aluminium"], correct:0, difficulty:1},
+  {q:"Quelle est la formule de l'acide chlorhydrique ?", a:["HCl","H₂SO₄","NaOH","NaCl"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un alcalino-terreux ?", a:["Éléments du groupe 2","Éléments du groupe 1","Éléments du groupe 17","Éléments du groupe 18"], correct:0, difficulty:2},
+  {q:"Quel est le nom de NH₃ ?", a:["Ammoniac","Méthane","Eau","Dioxyde d'azote"], correct:0, difficulty:2},
+  {q:"Combien d'électrons peut contenir la première couche électronique ?", a:["2","8","18","32"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une liaison ionique ?", a:["Transfert d'électrons","Partage d'électrons","Mise en commun d'électrons","Liaison métallique"], correct:0, difficulty:2},
+  {q:"Quel est l'élément le plus électronégatif ?", a:["Fluor","Oxygène","Chlore","Azote"], correct:0, difficulty:2},
+  {q:"Quelle est la configuration électronique du sodium ?", a:["[Ne] 3s¹","[Ar] 4s¹","1s² 2s² 2p⁶","1s² 2s² 2p⁶ 3s²"], correct:0, difficulty:3},
+  {q:"Qu'est-ce qu'un complexe de coordination ?", a:["Entité avec liaison donneur-accepteur","Composé ionique simple","Molécule organique","Acide fort"], correct:0, difficulty:3},
+  {q:"Quel composé est utilisé pour adoucir l'eau dure ?", a:["Na₂CO₃","NaCl","H₂SO₄","CaCO₃"], correct:0, difficulty:2},
+  {q:"Quelle est la géométrie de la molécule CH₄ ?", a:["Tétraédrique","Linéaire","Triangulaire plane","Angulaire"], correct:0, difficulty:2},
+  {q:"Quel acide est contenu dans le vinaigre ?", a:["Acide acétique","Acide citrique","Acide sulfurique","Acide chlorhydrique"], correct:0, difficulty:1},
+  {q:"Quelle est la masse molaire de H₂SO₄ ?", a:["98 g/mol","64 g/mol","116 g/mol","82 g/mol"], correct:0, difficulty:2},
+  {q:"Quel gaz est produit lors de la réaction acide-base ?", a:["Dihydrogène (H₂)","Dioxygène (O₂)","Dioxyde de carbone (CO₂)","Azote (N₂)"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un oxydant ?", a:["Espèce qui capte des électrons","Espèce qui donne des électrons","Espèce neutre","Catalyseur"], correct:0, difficulty:2},
+  {q:"Quel minéral contient du TiO₂ ?", a:["Rutile","Hématite","Bauxite","Calcite"], correct:0, difficulty:3},
+  {q:"Quelle est la couleur du sulfate de cuivre hydraté ?", a:["Bleu","Vert","Blanc","Jaune"], correct:0, difficulty:1},
+  {q:"Quel élément fait partie des lanthanides ?", a:["Europium","Uranium","Thorium","Plutonium"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que la règle de l'octet ?", a:["Tendance à avoir 8 électrons de valence","Tendance à avoir 8 protons","Règle de solubilité","Règle de basicité"], correct:0, difficulty:2},
+  {q:"Quel composé est connu sous le nom de chaux vive ?", a:["CaO","CaCO₃","Ca(OH)₂","CaSO₄"], correct:0, difficulty:2},
+  {q:"Quelle est la formule de l'ozone ?", a:["O₃","O₂","CO₂","NO₂"], correct:0, difficulty:1},
+  {q:"Quel catalyseur est utilisé dans le procédé Haber-Bosch ?", a:["Fer","Cuivre","Nickel","Platine"], correct:0, difficulty:3},
+  {q:"Qu'est-ce qu'un sel double ?", a:["Sel contenant deux cations","Sel hydraté","Sel basique","Sel acide"], correct:0, difficulty:3},
+  {q:"Quel acide est utilisé dans les batteries de voiture ?", a:["Acide sulfurique","Acide nitrique","Acide chlorhydrique","Acide phosphorique"], correct:0, difficulty:2}
+
+  ],
+  // 3 Chimie Organique - 30 questions
+[
+  {q:"Quel est l'élément fondamental de tous les composés organiques ?", a:["Le carbone","L'oxygène","L'hydrogène","L'azote"], correct:0, difficulty:1},
+  {q:"Combien de liaisons le carbone peut-il former ?", a:["4","2","3","1"], correct:0, difficulty:1},
+  {q:"Quelle est la formule générale des alcanes ?", a:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"], correct:0, difficulty:2},
+  {q:"Quel groupe fonctionnel caractérise les alcools ?", a:["-OH","-COOH","-CHO","-NH₂"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un isomère ?", a:["Composés de même formule mais structure différente","Composés de même masse","Composés de même couleur","Composés de même solubilité"], correct:0, difficulty:2},
+  {q:"Quelle est la formule du méthane ?", a:["CH₄","C₂H₆","C₃H₈","C₄H₁₀"], correct:0, difficulty:1},
+  {q:"Quel groupe fonctionnel trouve-t-on dans les aldéhydes ?", a:["-CHO","-COOH","-OH","-CO-"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la polymérisation ?", a:["Formation de macromolécules à partir de monomères","Décomposition des molécules","Isomérisation","Oxydation"], correct:0, difficulty:2},
+  {q:"Quel test permet de détecter les alcènes ?", a:["Test au bromure","Test à la liqueur de Fehling","Test au nitrate d'argent","Test à la flamme"], correct:0, difficulty:2},
+  {q:"Quelle est la fonction du groupe -COOH ?", a:["Acide carboxylique","Alcool","Cétone","Amine"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un hydrocarbure aromatique ?", a:["Composé avec cycle benzénique","Composé saturé","Composé linéaire","Composé halogéné"], correct:0, difficulty:2},
+  {q:"Quel alcool est présent dans les boissons alcoolisées ?", a:["Éthanol","Méthanol","Propanol","Butanol"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la stéréochimie ?", a:["Étude de l'arrangement spatial des atomes","Étude des réactions","Étude des masses","Étude des couleurs"], correct:0, difficulty:3},
+  {q:"Quels sont les isomères de position ?", a:["Différence de position du groupe fonctionnel","Image miroir l'un de l'autre","Même formule brute","Différentes formules brutes"], correct:0, difficulty:2},
+  {q:"Quelle réaction transforme un alcool en alcène ?", a:["Déshydratation","Hydratation","Oxydation","Réduction"], correct:0, difficulty:2},
+  {q:"Quel est le nom de CH₃-CH₂-OH ?", a:["Éthanol","Méthanol","Éthanal","Acétone"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un carbone asymétrique ?", a:["Carbone lié à 4 atomes/groupes différents","Carbone doublement lié","Carbone triplement lié","Carbone aromatique"], correct:0, difficulty:3},
+  {q:"Quelle est la fonction des amines ?", a:["-NH₂","-COOH","-OH","-CHO"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la cétone la plus simple ?", a:["Acétone (CH₃COCH₃)","Méthanal","Éthanal","Formaldéhyde"], correct:0, difficulty:2},
+  {q:"Quel type de isomérie présente des images miroir non superposables ?", a:["Énantiomérie","Isomérie de position","Isomérie de fonction","Isomérie de chaine"], correct:0, difficulty:3},
+  {q:"Quelle est la réaction caractéristique des alcènes ?", a:["Addition","Substitution","Élimination","Oxydation"], correct:0, difficulty:2},
+  {q:"Quel test identifie les aldéhydes ?", a:["Test de Tollens","Test au bromure","Test à l'eau","Test à l'acide"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le polyéthylène ?", a:["Polymère de l'éthylène","Polymère du propylène","Monomer du styrène","Dérivé du benzène"], correct:0, difficulty:2},
+  {q:"Quelle est la formule du benzène ?", a:["C₆H₆","C₆H₁₂","C₆H₁₀","C₆H₈"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un groupe carbonyle ?", a:["C=O","C-OH","C-H","C-N"], correct:0, difficulty:2},
+  {q:"Quelle réaction produit un ester ?", a:["Estérification","Hydrolyse","Oxydation","Réduction"], correct:0, difficulty:2},
+  {q:"Quel est l'aldéhyde le plus simple ?", a:["Méthanal (HCHO)","Éthanal","Acétone","Benzaldéhyde"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la règle de Markovnikov ?", a:["Règle d'addition aux alcènes","Règle de nomenclature","Règle de stéréochimie","Règle de basicité"], correct:0, difficulty:3},
+  {q:"Quel composé est utilisé comme antigel ?", a:["Éthylène glycol","Éthanol","Acétone","Méthanol"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la chiralité ?", a:["Propriété d'avoir une image miroir non superposable","Propriété d'être soluble","Propriété d'être coloré","Propriété d'être toxique"], correct:0, difficulty:3}
+],
+// 3 Cinétique Chimique - 30 questions
+[
+  {q:"Qu'est-ce que la cinétique chimique ?", a:["Étude de la vitesse des réactions chimiques","Étude de l'énergie des réactions","Étude des équilibres chimiques","Étude des mécanismes réactionnels"], correct:0, difficulty:1},
+  {q:"Quelle est l'unité de la vitesse de réaction ?", a:["mol·L⁻¹·s⁻¹","mol·s","L·mol⁻¹·s⁻¹","s⁻¹"], correct:0, difficulty:1},
+  {q:"Quel facteur n'influence PAS la vitesse d'une réaction ?", a:["La couleur des réactifs","La température","La concentration","La surface de contact"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que l'ordre d'une réaction ?", a:["Exposant de la concentration dans la loi de vitesse","Nombre de réactifs","Nombre de produits","Temps de demi-réaction"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de vitesse pour une réaction d'ordre 1 ?", a:["v = k[A]","v = k[A][B]","v = k[A]²","v = k"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le temps de demi-réaction ?", a:["Temps pour que la moitié du réactif soit consommé","Temps total de la réaction","Temps pour atteindre l'équilibre","Temps d'activation"], correct:0, difficulty:2},
+  {q:"Quelle est l'équation d'Arrhénius ?", a:["k = A·e^(-Ea/RT)","v = k[A]","ln[A] = -kt + ln[A]₀","1/[A] = kt + 1/[A]₀"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que l'énergie d'activation ?", a:["Énergie minimale pour initier la réaction","Énergie libérée par la réaction","Énergie des produits","Énergie de liaison"], correct:0, difficulty:2},
+  {q:"Quel est le rôle d'un catalyseur ?", a:["Accélérer la réaction sans être consommé","Ralentir la réaction","Changer les produits finaux","Fournir l'énergie d'activation"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'une réaction élémentaire ?", a:["Réaction qui se produit en une seule étape","Réaction complexe","Réaction en équilibre","Réaction spontanée"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de vitesse pour une réaction d'ordre 0 ?", a:["v = k","v = k[A]","v = k[A]²","v = k[A][B]"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le complexe activé ?", a:["État de transition de haute énergie","Produit final","Réactif initial","Catalyseur"], correct:0, difficulty:3},
+  {q:"Comment la température affecte-t-elle la vitesse de réaction ?", a:["Elle l'augmente généralement","Elle la diminue généralement","Elle n'a pas d'effet","Elle change l'ordre de réaction"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un inhibiteur ?", a:["Substance qui ralentit une réaction","Substance qui accélère une réaction","Produit de la réaction","Spectateur"], correct:0, difficulty:2},
+  {q:"Quelle est l'unité de la constante de vitesse k pour une réaction d'ordre 1 ?", a:["s⁻¹","mol·L⁻¹·s⁻¹","L·mol⁻¹·s⁻¹","L²·mol⁻²·s⁻¹"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la méthode des vitesses initiales ?", a:["Méthode pour déterminer l'ordre de réaction","Méthode pour mesurer le temps de demi-réaction","Méthode pour calculer l'énergie d'activation","Méthode pour suivre l'équilibre"], correct:0, difficulty:3},
+  {q:"Quel graphique est linéaire pour une réaction d'ordre 1 ?", a:["ln[A] en fonction du temps","[A] en fonction du temps","1/[A] en fonction du temps","[A]² en fonction du temps"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la molécularité d'une réaction ?", a:["Nombre de molécules impliquées dans une étape élémentaire","Ordre de la réaction","Nombre de produits","Vitesse de réaction"], correct:0, difficulty:3},
+  {q:"Quelle est la relation entre l'énergie d'activation et la vitesse ?", a:["Plus Ea est basse, plus la vitesse est grande","Plus Ea est haute, plus la vitesse est grande","Ea n'affecte pas la vitesse","Ea affecte seulement l'équilibre"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un catalyseur homogène ?", a:["Catalyseur dans la même phase que les réactifs","Catalyseur dans une phase différente","Catalyseur solide","Catalyseur biologique"], correct:0, difficulty:2},
+  {q:"Comment suit-on cinétiquement une réaction ?", a:["En mesurant la concentration en fonction du temps","En mesurant la température","En mesurant la pression uniquement","En observant la couleur"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la théorie des collisions ?", a:["Théorie expliquant les réactions par les collisions efficaces","Théorie des équilibres","Théorie des orbitales","Théorie quantique"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une réaction d'ordre 2 ?", a:["Réaction où v = k[A]² ou v = k[A][B]","Réaction avec deux réactifs","Réaction avec deux produits","Réaction en deux étapes"], correct:0, difficulty:2},
+  {q:"Quelle est la constante A dans l'équation d'Arrhénius ?", a:["Facteur pré-exponentiel","Énergie d'activation","Constante des gaz","Constante de vitesse"], correct:0, difficulty:3},
+  {q:"Qu'est-ce qu'un catalyseur hétérogène ?", a:["Catalyseur dans une phase différente des réactifs","Catalyseur en solution","Catalyseur gazeux","Catalyseur enzymatique"], correct:0, difficulty:2},
+  {q:"Comment calcule-t-on l'énergie d'activation à partir de données cinétiques ?", a:["Avec un graphique ln(k) en fonction de 1/T","Avec un graphique de [A] en fonction du temps","Avec un graphique de v en fonction de [A]","Avec un graphique de T en fonction du temps"], correct:0, difficulty:3},
+  {q:"Qu'est-ce qu'une réaction pseudo-premier ordre ?", a:["Réaction où un réactif est en large excès","Réaction d'ordre 1","Réaction très rapide","Réaction irréversible"], correct:0, difficulty:3},
+  {q:"Quel effet a l'augmentation de concentration sur la vitesse ?", a:["Elle l'augmente généralement","Elle la diminue généralement","Elle n'a pas d'effet","Elle change l'ordre de réaction"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que le facteur stérique ?", a:["Facteur géométrique dans la théorie des collisions","Facteur énergétique","Facteur de température","Facteur de concentration"], correct:0, difficulty:3},
+  {q:"Quelle est la différence entre cinétique et thermodynamique ?", a:["Cinétique: vitesse; Thermodynamique: possibilité","Cinétique: équilibre; Thermodynamique: vitesse","Cinétique: énergie; Thermodynamique: mécanisme","Cinétique: produits; Thermodynamique: réactifs"], correct:0, difficulty:2}
+],
+
+// 3 Cinématique, - 30 questions
+[
+  {q:"Quelle est la définition de la cinématique ?", a:["Étude du mouvement sans considérer ses causes","Étude des forces qui causent le mouvement","Étude de l'énergie des systèmes","Étude de l'équilibre des corps"], correct:0, difficulty:1},
+  {q:"Quelle est l'unité SI de la vitesse ?", a:["m/s","m/s²","N","J"], correct:0, difficulty:1},
+  {q:"Quelle est la première loi de Newton ?", a:["Principe d'inertie","F = ma","Action-réaction","Loi de la gravitation"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que l'accélération ?", a:["Taux de variation de la vitesse","Distance parcourue par unité de temps","Force par unité de masse","Énergie cinétique"], correct:0, difficulty:1},
+  {q:"Quelle est la formule de la vitesse moyenne ?", a:["Δx/Δt","Δv/Δt","F/m","ma"], correct:0, difficulty:1},
+  {q:"Quelle est la deuxième loi de Newton ?", a:["F = ma","Principe d'inertie","Action-réaction","Loi de Hooke"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que le poids d'un corps ?", a:["Force gravitationnelle sur la masse","Masse du corps","Volume du corps","Énergie potentielle"], correct:0, difficulty:1},
+  {q:"Quelle est la troisième loi de Newton ?", a:["Principe d'action-réaction","F = ma","Principe d'inertie","Loi de la chute libre"], correct:0, difficulty:1},
+  {q:"Quelle est l'unité SI de la force ?", a:["Newton (N)","Joule (J)","Watt (W)","Pascal (Pa)"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un mouvement uniforme ?", a:["Mouvement à vitesse constante","Mouvement accéléré","Mouvement circulaire","Mouvement oscillant"], correct:0, difficulty:1},
+  {q:"Quelle est la formule de l'accélération centripète ?", a:["v²/r","mv²","ma","F/m"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la quantité de mouvement ?", a:["Produit de la masse par la vitesse","Produit de la force par le temps","Énergie cinétique","Force d'inertie"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de la chute libre ?", a:["a = g = 9,8 m/s²","v = constante","a = 0","F = 0"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un référentiel galiléen ?", a:["Référentiel où les lois de Newton s'appliquent","Référentiel accéléré","Référentiel tournant","Référentiel arbitraire"], correct:0, difficulty:2},
+  {q:"Quelle est la formule de la position en MRUA ?", a:["x = x₀ + v₀t + ½at²","x = vt","v = at","F = ma"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la force normale ?", a:["Force de contact perpendiculaire à la surface","Force de frottement","Force gravitationnelle","Force élastique"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de Hooke ?", a:["F = -kx","F = ma","F = μN","F = GmM/r²"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le coefficient de frottement ?", a:["Rapport entre force de frottement et force normale","Force de gravitation","Masse volumique","Constante élastique"], correct:0, difficulty:2},
+  {q:"Quelle est la condition d'équilibre d'un corps ?", a:["ΣF = 0 et Στ = 0","ΣF = ma","ΣF = constante","ΣF = mv"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le travail d'une force ?", a:["Produit scalaire F·d","Produit vectoriel F×d","Force × temps","Masse × accélération"], correct:0, difficulty:2},
+  {q:"Quelle est la relation fondamentale de la dynamique ?", a:["ΣF = ma","ΣF = 0","F = -kx","F = GmM/r²"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un mouvement parabolique ?", a:["Mouvement sous gravité avec vitesse initiale oblique","Mouvement circulaire","Mouvement rectiligne uniforme","Mouvement harmonique"], correct:0, difficulty:2},
+  {q:"Quelle est la formule de l'énergie cinétique ?", a:["½mv²","mgh","Fd","ma"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la poussée d'Archimède ?", a:["Force vers le haut exercée par un fluide","Force de frottement dans l'eau","Force gravitationnelle","Force élastique"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de la gravitation universelle ?", a:["F = Gm₁m₂/r²","F = ma","F = -kx","F = μN"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le moment d'une force ?", a:["Produit vectoriel r×F","Produit scalaire F·d","Force × vitesse","Masse × accélération"], correct:0, difficulty:3},
+  {q:"Quelle est l'équation de Bernoulli ?", a:["P + ½ρv² + ρgh = constante","F = ma","ΣF = 0","E = ½mv²"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que le théorème de l'énergie cinétique ?", a:["ΔEc = W total","ΣF = ma","F = -dU/dx","P = F·v"], correct:0, difficulty:3},
+  {q:"Quelle est la différence entre masse et poids ?", a:["Masse: quantité de matière; Poids: force gravitationnelle","Masse: force; Poids: inertie","Masse: volume; Poids: densité","Masse: énergie; Poids: puissance"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la force de Coriolis ?", a:["Force fictive dans les référentiels en rotation","Force de frottement","Force gravitationnelle","Force élastique"], correct:0, difficulty:3}
+],
+
+// 3 Électromagnétisme et Électrostatique - 30 questions
+[
+  {q:"Quelle est la loi fondamentale de l'électrostatique ?", a:["Loi de Coulomb","Loi d'Ohm","Loi de Faraday","Loi d'Ampère"], correct:0, difficulty:1},
+  {q:"Quelle est l'unité SI de la charge électrique ?", a:["Coulomb (C)","Volt (V)","Ampère (A)","Ohm (Ω)"], correct:0, difficulty:1},
+  {q:"Quelle est la formule de la force de Coulomb entre deux charges ?", a:["F = k(q₁q₂)/r²","F = qE","F = BIL","F = ma"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que le champ électrique ?", a:["Force par unité de charge","Énergie par unité de charge","Courant par unité de surface","Puissance par unité de temps"], correct:0, difficulty:1},
+  {q:"Quelle est l'unité SI du champ électrique ?", a:["V/m","N/C","T","Wb"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un conducteur en équilibre électrostatique ?", a:["Champ électrique nul à l'intérieur","Champ électrique uniforme","Champ magnétique constant","Potentiel variable"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de Gauss pour l'électricité ?", a:["Flux électrique = Q/ε₀","Flux magnétique = 0","F = qE","U = RI"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le potentiel électrique ?", a:["Énergie potentielle par unité de charge","Force par unité de charge","Charge par unité de volume","Courant par unité de temps"], correct:0, difficulty:2},
+  {q:"Quelle est l'unité SI de la différence de potentiel ?", a:["Volt (V)","Joule (J)","Coulomb (C)","Tesla (T)"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un condensateur ?", a:["Dispositif qui stocke l'énergie électrique","Dispositif qui génère du courant","Dispositif qui mesure la charge","Dispositif qui crée un champ magnétique"], correct:0, difficulty:1},
+  {q:"Quelle est la formule de la capacité d'un condensateur plan ?", a:["C = ε₀A/d","C = Q/V","C = ε₀εr","C = 1/2 CV²"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le champ magnétique ?", a:["Champ qui exerce une force sur les charges en mouvement","Champ qui attire les charges au repos","Champ électrique tournant","Champ gravitationnel"], correct:0, difficulty:1},
+  {q:"Quelle est l'unité SI du champ magnétique ?", a:["Tesla (T)","Weber (Wb)","Henry (H)","Volt (V)"], correct:0, difficulty:1},
+  {q:"Quelle est la force de Lorentz ?", a:["F = q(E + v×B)","F = kq₁q₂/r²","F = BIL","F = qE"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le flux magnétique ?", a:["∫B·dA","∫E·dA","Q/ε₀","BIL"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de Faraday ?", a:["Force électromotrice = -dΦ/dt","Φ = BA","F = BIL","U = RI"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la loi d'Ampère ?", a:["∫B·dl = μ₀I","∫E·dl = 0","Φ = BA","F = qvB"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une onde électromagnétique ?", a:["Onde qui transporte de l'énergie électrique et magnétique","Onde sonore","Onde mécanique","Onde de choc"], correct:0, difficulty:1},
+  {q:"Quelle est la vitesse des ondes électromagnétiques dans le vide ?", a:["c = 3×10⁸ m/s","340 m/s","2×10⁸ m/s","1×10⁸ m/s"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que l'induction électromagnétique ?", a:["Production de courant par variation de flux magnétique","Production de champ électrique","Aimantation d'un matériau","Charge d'un condensateur"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de Lenz ?", a:["Le courant induit s'oppose à la variation de flux","FEM = -dΦ/dt","Φ = BA","F = BIL"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un transformateur ?", a:["Dispositif qui modifie la tension alternative","Dispositif qui convertit AC en DC","Générateur de courant","Stockage d'énergie"], correct:0, difficulty:1},
+  {q:"Quelle est la relation entre champ électrique et magnétique dans une onde EM ?", a:["Ils sont perpendiculaires entre eux","Ils sont parallèles","Ils sont opposés","Ils sont indépendants"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la permittivité du vide ?", a:["ε₀ = 8,85×10⁻¹² F/m","μ₀ = 4π×10⁻⁷ H/m","k = 9×10⁹ Nm²/C²","h = 6,63×10⁻³⁴ Js"], correct:0, difficulty:2},
+  {q:"Quelle est la force sur un conducteur parcouru par un courant dans un champ magnétique ?", a:["F = BIL sinθ","F = qvB","F = kq₁q₂/r²","F = qE"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le théorème d'Ampère généralisé ?", a:["∫B·dl = μ₀(I + ε₀dΦE/dt)","∫E·dl = -dΦB/dt","F = q(E + v×B)","Φ = BA"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que l'énergie stockée dans un condensateur ?", a:["U = ½CV²","U = ½LI²","U = QV","U = ½QV"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'impédance ?", a:["Résistance généralisée en AC","Résistance en DC","Capacité","Inductance"], correct:0, difficulty:2},
+  {q:"Quelle est la différence entre paramagnétique et diamagnétique ?", a:["Paramagnétique: attiré; Diamagnétique: repoussé","Diamagnétique: conducteur; Paramagnétique: isolant","Paramagnétique: permanent; Diamagnétique: temporaire","Diamagnétique: ferromagnétique; Paramagnétique: non magnétique"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que l'équation de Maxwell-Ampère ?", a:["∇×B = μ₀J + μ₀ε₀∂E/∂t","∇·E = ρ/ε₀","∇×E = -∂B/∂t","∇·B = 0"], correct:0, difficulty:3}
+],
+
+// 3 Ondes Mécaniques et Électromagnétiques - 30 questions
+[
+  {q:"Qu'est-ce qu'une onde mécanique ?", a:["Onde qui nécessite un milieu matériel","Onde qui se propage dans le vide","Onde électromagnétique","Onde lumineuse"], correct:0, difficulty:1},
+  {q:"Quelle est la vitesse de la lumière dans le vide ?", a:["3×10⁸ m/s","340 m/s","1×10⁸ m/s","3×10⁶ m/s"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la fréquence d'une onde ?", a:["Nombre d'oscillations par seconde","Distance entre deux crêtes","Vitesse de propagation","Amplitude maximale"], correct:0, difficulty:1},
+  {q:"Quelle est l'unité SI de la fréquence ?", a:["Hertz (Hz)","Mètre (m)","Mètre/seconde (m/s)","Decibel (dB)"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la longueur d'onde ?", a:["Distance entre deux points identiques consécutifs","Temps d'une oscillation","Vitesse de l'onde","Amplitude de l'onde"], correct:0, difficulty:1},
+  {q:"Quelle est la relation entre vitesse, fréquence et longueur d'onde ?", a:["v = λf","v = f/λ","λ = v/f²","f = v²/λ"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'une onde transversale ?", a:["Onde où la perturbation est perpendiculaire à la propagation","Onde où la perturbation est parallèle à la propagation","Onde sonore","Onde de choc"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'une onde longitudinale ?", a:["Onde où la perturbation est parallèle à la propagation","Onde où la perturbation est perpendiculaire","Onde lumineuse","Onde radio"], correct:0, difficulty:1},
+  {q:"Quel type d'onde est le son ?", a:["Onde mécanique longitudinale","Onde électromagnétique","Onde transversale","Onde stationnaire"], correct:0, difficulty:1},
+  {q:"Quelle est la vitesse du son dans l'air à 20°C ?", a:["Environ 340 m/s","3×10⁸ m/s","1500 m/s","5000 m/s"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que l'effet Doppler ?", a:["Changement de fréquence dû au mouvement relatif","Changement d'amplitude","Réflexion des ondes","Diffraction des ondes"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une onde stationnaire ?", a:["Onde résultant de l'interférence de deux ondes de même fréquence","Onde qui ne se propage pas","Onde électromagnétique","Onde sonore pure"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la diffraction ?", a:["Phénomène de dispersion des ondes autour d'un obstacle","Réflexion des ondes","Absorption des ondes","Transmission des ondes"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'interférence constructive ?", a:["Addition des amplitudes lorsque les ondes sont en phase","Addition des amplitudes lorsque les ondes sont en opposition","Absorption des ondes","Diffraction des ondes"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la polarisation ?", a:["Phénomène propre aux ondes transversales","Phénomène propre aux ondes longitudinales","Changement de fréquence","Changement de vitesse"], correct:0, difficulty:2},
+  {q:"Quelle est la formule de l'intensité sonore en décibels ?", a:["β = 10 log(I/I₀)","I = P/A","v = λf","f = 1/T"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la résonance ?", a:["Phénomène d'amplification à la fréquence propre","Phénomène de diffraction","Phénomène de polarisation","Phénomène d'absorption"], correct:0, difficulty:2},
+  {q:"Quel est le spectre électromagnétique dans l'ordre croissant de fréquence ?", a:["Ondes radio, micro-ondes, IR, visible, UV, RX, gamma","Gamma, RX, UV, visible, IR, micro-ondes, radio","Visible, UV, IR, RX, gamma, radio, micro-ondes","Radio, visible, UV, IR, RX, gamma, micro-ondes"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'impédance acoustique ?", a:["Produit de la densité par la vitesse du son","Rapport pression/vitesse","Résistance au passage du son","Amplitude de l'onde sonore"], correct:0, difficulty:3},
+  {q:"Quelle est l'équation d'onde générale ?", a:["∂²ψ/∂x² = (1/v²)∂²ψ/∂t²","v = λf","ψ = A sin(kx - ωt)","E = hf"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que le principe de Huygens-Fresnel ?", a:["Chaque point d'un front d'onde est source d'ondelettes","Les ondes se réfléchissent","Les ondes se refractent","Les ondes s'annulent"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que la loi de Snell-Descartes pour la réfraction ?", a:["n₁sinθ₁ = n₂sinθ₂","θ₁ = θ₂","sinθ₁ = n sinθ₂","n₁ = n₂"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'angle de Brewster ?", a:["Angle où la lumière réfléchie est polarisée","Angle de réflexion totale","Angle de diffraction","Angle d'interférence"], correct:0, difficulty:3},
+  {q:"Quelle est l'énergie d'un photon ?", a:["E = hf","E = mc²","E = ½mv²","E = kx²"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'effet photoélectrique ?", a:["Émission d'électrons par un matériau éclairé","Émission de photons","Absorption d'électrons","Réflexion de la lumière"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la cohérence d'une onde ?", a:["Relation de phase constante entre deux ondes","Même amplitude","Même fréquence","Même vitesse"], correct:0, difficulty:3},
+  {q:"Qu'est-ce qu'un front d'onde ?", a:["Surface joignant tous les points en phase","Ligne de propagation","Direction de l'onde","Amplitude maximale"], correct:0, difficulty:2},
+  {q:"Quelle est la condition d'interférence destructive ?", a:["Différence de marche = (m + ½)λ","Différence de marche = mλ","Amplitudes égales","Fréquences différentes"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'effet Cerenkov ?", a:["Émission de lumière quand une particule dépasse c/n","Effet Doppler pour le son","Diffraction de la lumière","Polarisation de la lumière"], correct:0, difficulty:3},
+  {q:"Quelle est la différence fondamentale entre ondes mécaniques et EM ?", a:["Les ondes mécaniques nécessitent un milieu, les EM non","Les ondes EM sont plus lentes","Les ondes mécaniques sont toujours transversales","Les ondes EM ne peuvent pas interférer"], correct:0, difficulty:2}
+],
+
+// 3 Équations Mathématiques - 30 questions
+[
+  {q:"Qu'est-ce qu'une équation ?", a:["Une égalité contenant une inconnue","Une inégalité","Une fonction","Une expression algébrique"], correct:0, difficulty:1},
+  {q:"Quelle est la solution de l'équation 2x + 3 = 11 ?", a:["x = 4","x = 3","x = 5","x = 7"], correct:0, difficulty:1},
+  {q:"Comment s'appelle une équation de la forme ax² + bx + c = 0 ?", a:["Équation du second degré","Équation linéaire","Équation différentielle","Équation exponentielle"], correct:0, difficulty:1},
+  {q:"Quelle est la formule du discriminant Δ ?", a:["b² - 4ac","-b/2a","√(b² - 4ac)","(b² + 4ac)/2"], correct:0, difficulty:1},
+  {q:"Combien de solutions réelles si Δ > 0 ?", a:["2 solutions","1 solution","0 solution","3 solutions"], correct:0, difficulty:1},
+  {q:"Quelle est la solution de x² - 4 = 0 ?", a:["x = 2 ou x = -2","x = 2","x = 4","x = -4"], correct:0, difficulty:1},
+  {q:"Comment résoudre un système de 2 équations à 2 inconnues ?", a:["Méthode de substitution ou combinaison","Méthode de dérivation","Méthode d'intégration","Méthode de factorisation"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une équation différentielle ?", a:["Équation contenant une fonction et ses dérivées","Équation avec des différences","Équation discrète","Équation algébrique"], correct:0, difficulty:2},
+  {q:"Quelle est la solution de dy/dx = y ?", a:["y = Ce^x","y = Cx","y = x²","y = ln(x)"], correct:0, difficulty:3},
+  {q:"Comment s'appelle une équation de la forme aₙxⁿ + aₙ₋₁xⁿ⁻¹ + ... + a₀ = 0 ?", a:["Équation polynomiale","Équation rationnelle","Équation irrationnelle","Équation trigonométrique"], correct:0, difficulty:2},
+  {q:"Quelle est la formule des solutions d'une équation du second degré ?", a:["x = (-b ± √Δ)/2a","x = b ± √Δ","x = -b/2a","x = √Δ/2a"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une équation paramétrique ?", a:["Équation où les variables s'expriment en fonction d'un paramètre","Équation avec des paramètres constants","Équation différentielle","Équation matricielle"], correct:0, difficulty:2},
+  {q:"Comment résoudre l'équation ln(x) = 1 ?", a:["x = e","x = 1","x = 10","x = 0"], correct:0, difficulty:2},
+  {q:"Quelle est la solution de cos(x) = 1/2 ?", a:["x = π/3 + 2kπ ou x = -π/3 + 2kπ","x = π/6","x = π/2","x = 1/2"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une équation homogène ?", a:["Équation où tous les termes ont même degré","Équation de couleur uniforme","Équation simple","Équation linéaire"], correct:0, difficulty:3},
+  {q:"Comment s'appelle une équation de la forme y' + p(x)y = q(x) ?", a:["Équation différentielle linéaire","Équation de Bernoulli","Équation de Riccati","Équation exacte"], correct:0, difficulty:3},
+  {q:"Quelle méthode utilise-t-on pour résoudre y' + p(x)y = 0 ?", a:["Séparation des variables","Variation de la constante","Substitution","Intégration directe"], correct:0, difficulty:3},
+  {q:"Qu'est-ce qu'une équation diophantienne ?", a:["Équation polynomiale à solutions entières","Équation différentielle","Équation avec des dieux","Équation complexe"], correct:0, difficulty:3},
+  {q:"Comment résoudre |x - 2| = 3 ?", a:["x - 2 = 3 ou x - 2 = -3","x = 5","x = -1","x = 3"], correct:0, difficulty:2},
+  {q:"Quelle est la solution de e^x = 5 ?", a:["x = ln(5)","x = log(5)","x = e^5","x = 5/e"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une équation fonctionnelle ?", a:["Équation où l'inconnue est une fonction","Équation qui fonctionne","Équation différentielle","Équation algébrique"], correct:0, difficulty:3},
+  {q:"Comment s'appelle l'équation f(x) = f(-x) ?", a:["Fonction paire","Fonction impaire","Fonction périodique","Fonction bijective"], correct:0, difficulty:2},
+  {q:"Quelle est la solution de √(x + 1) = 3 ?", a:["x = 8","x = 2","x = 4","x = 9"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une équation matricielle ?", a:["Équation impliquant des matrices","Équation de la matrice","Équation graphique","Équation vectorielle"], correct:0, difficulty:2},
+  {q:"Comment résoudre AX = B avec A matrice inversible ?", a:["X = A⁻¹B","X = BA⁻¹","X = AB","X = B/A"], correct:0, difficulty:3},
+  {q:"Quelle est la solution de x³ - 8 = 0 ?", a:["x = 2","x = -2","x = 4","x = 1"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la méthode de Newton ?", a:["Méthode numérique pour résoudre f(x)=0","Méthode de résolution d'équations différentielles","Méthode de factorisation","Méthode graphique"], correct:0, difficulty:3},
+  {q:"Comment résoudre sin(x) = 0 ?", a:["x = kπ","x = π/2 + kπ","x = 2kπ","x = kπ/2"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une équation bicarrée ?", a:["Équation de la forme ax⁴ + bx² + c = 0","Équation à deux variables","Équation du second degré","Équation symétrique"], correct:0, difficulty:2},
+  {q:"Quelle est la différence entre équation et identité ?", a:["Équation: vrai pour certaines valeurs; Identité: vrai toujours","Identité: partielle; Équation: totale","Équation: algébrique; Identité: trigonométrique","Aucune différence"], correct:0, difficulty:2}
+],
+// 3 Informatique - 30 questions
+[
+  {q:"Quel langage de programmation est souvent utilisé pour le développement web côté client ?", a:["JavaScript","Python","C++","Java"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un algorithme ?", a:["Suite d'instructions pour résoudre un problème","Un langage de programmation","Un type de données","Un système d'exploitation"], correct:0, difficulty:1},
+  {q:"Quelle est la base du système binaire ?", a:["2","10","8","16"], correct:0, difficulty:1},
+  {q:"Que signifie CPU ?", a:["Central Processing Unit","Computer Processing Unit","Central Program Unit","Computer Program Unit"], correct:0, difficulty:1},
+  {q:"Quel protocole est utilisé pour les pages web ?", a:["HTTP","FTP","SMTP","TCP"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la RAM ?", a:["Mémoire vive temporaire","Mémoire de stockage permanent","Processeur","Carte graphique"], correct:0, difficulty:1},
+  {q:"Quel langage est surtout utilisé pour l'intelligence artificielle ?", a:["Python","HTML","CSS","SQL"], correct:0, difficulty:1},
+  {q:"Que fait la commande 'git clone' ?", a:["Copie un dépôt distant localement","Supprime un fichier","Crée une nouvelle branche","Valide des changements"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une base de données relationnelle ?", a:["Base organisée en tables liées","Base sans structure","Base de fichiers texte","Base hiérarchique"], correct:0, difficulty:2},
+  {q:"Que signifie SQL ?", a:["Structured Query Language","Simple Question Language","System Query Logic","Structured Question Logic"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un système d'exploitation ?", a:["Logiciel qui gère les ressources matérielles","Application bureautique","Langage de programmation","Base de données"], correct:0, difficulty:1},
+  {q:"Quelle structure de données suit le principe LIFO ?", a:["Pile (Stack)","File (Queue)","Liste chaînée","Arbre"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une adresse IP ?", a:["Identifiant unique d'un appareil sur un réseau","Adresse email","Code postal","Numéro de téléphone"], correct:0, difficulty:1},
+  {q:"Que signifie HTML ?", a:["HyperText Markup Language","HighTech Modern Language","HyperText Modern Language","HighTech Markup Language"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un compiler ?", a:["Programme qui traduit le code source en langage machine","Éditeur de texte","Débogueur","Système de gestion de versions"], correct:0, difficulty:2},
+  {q:"Quel paradigme de programmation utilise des objets ?", a:["Programmation orientée objet","Programmation fonctionnelle","Programmation impérative","Programmation logique"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un réseau LAN ?", a:["Réseau local","Réseau étendu","Réseau métropolitain","Réseau sans fil"], correct:0, difficulty:1},
+  {q:"Que fait la récursivité ?", a:["Une fonction qui s'appelle elle-même","Une boucle infinie","Une condition","Une variable globale"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le cloud computing ?", a:["Prestation de services informatiques via Internet","Stockage local","Réseau privé","Matériel physique"], correct:0, difficulty:1},
+  {q:"Quelle est la complexité temporelle de la recherche binaire ?", a:["O(log n)","O(n)","O(n²)","O(1)"], correct:0, difficulty:3},
+  {q:"Qu'est-ce qu'une API ?", a:["Interface de programmation d'applications","Application Programming Internet","Advanced Program Interface","Algorithm Programming Interface"], correct:0, difficulty:2},
+  {q:"Que signifie DNS ?", a:["Domain Name System","Data Name Server","Domain Network System","Digital Name Service"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un thread ?", a:["Séquence d'exécution au sein d'un processus","Processus indépendant","Variable partagée","Algorithme"], correct:0, difficulty:2},
+  {q:"Quel protocole est sécurisé pour les pages web ?", a:["HTTPS","HTTP","FTP","SMTP"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que l'agile development ?", a:["Méthodologie de développement itérative","Langage de programmation","Type de base de données","Architecture matérielle"], correct:0, difficulty:2},
+  {q:"Que fait la commande 'ls' sous Linux ?", a:["Liste les fichiers","Supprime des fichiers","Copie des fichiers","Change de répertoire"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un arbre binaire ?", a:["Structure de données avec au plus 2 enfants par nœud","Structure linéaire","Base de données","Algorithme de tri"], correct:0, difficulty:2},
+  {q:"Que signifie VPN ?", a:["Virtual Private Network","Virtual Public Network","Very Private Network","Virtual Protocol Network"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le machine learning ?", a:["Sous-domaine de l'IA permettant aux machines d'apprendre","Programmation manuelle","Maintenance matérielle","Réseau local"], correct:0, difficulty:2},
+  {q:"Quelle est la différence entre HTTP et HTTPS ?", a:["HTTPS est sécurisé avec chiffrement","HTTP est plus rapide","HTTPS est un langage","HTTP est pour les emails"], correct:0, difficulty:2}
+],
+// 3 Mécanique Quantique - 30 questions
+[
+  {q:"Qui est considéré comme le père de la mécanique quantique ?", a:["Max Planck","Albert Einstein","Niels Bohr","Erwin Schrödinger"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la quantification de l'énergie ?", a:["L'énergie ne peut prendre que des valeurs discrètes","L'énergie est continue","L'énergie est infinie","L'énergie dépend de la température"], correct:0, difficulty:1},
+  {q:"Quelle est l'équation fondamentale de la mécanique quantique ?", a:["Équation de Schrödinger","Équation de Dirac","Équation de Klein-Gordon","Équation d'Einstein"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le principe de superposition ?", a:["Un système peut être dans plusieurs états simultanément","Les états s'additionnent","Les particules se superposent","Les ondes s'annulent"], correct:0, difficulty:2},
+  {q:"Que décrit la fonction d'onde ψ ?", a:["L'état quantique d'un système","La masse d'une particule","La charge électrique","La trajectoire"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'effet tunnel ?", a:["Franchissement d'une barrière de potentiel sans avoir l'énergie nécessaire","Effet de gravitation","Désintégration radioactive","Émission de photons"], correct:0, difficulty:2},
+  {q:"Que signifie le principe d'incertitude de Heisenberg ?", a:["Impossibilité de connaître simultanément position et impulsion avec précision","Impossibilité de mesurer","Manque de précision des instruments","Erreur expérimentale"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un quanta ?", a:["Paquet discret d'énergie","Onde continue","Particule matérielle","Champ magnétique"], correct:0, difficulty:1},
+  {q:"Quelle expérience illustre la dualité onde-particule ?", a:["Expérience des fentes de Young","Expérience de Rutherford","Expérience de Millikan","Expérience de Cavendish"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la décohérence quantique ?", a:["Perte de cohérence des états superposés","Désintégration","Émission spontanée","Absorption d'énergie"], correct:0, difficulty:3},
+  {q:"Que représente |ψ|² ?", a:["Densité de probabilité de présence","Énergie potentielle","Champ électrique","Vitesse de la particule"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'intrication quantique ?", a:["Corrélation entre états de particules même éloignées","Attraction entre particules","Répulsion électrique","Liaison chimique"], correct:0, difficulty:3},
+  {q:"Quelle interprétation parle de 'réduction du paquet d'ondes' ?", a:["Interprétation de Copenhague","Interprétation des mondes multiples","Interprétation de Bohm","Interprétation relationnelle"], correct:0, difficulty:3},
+  {q:"Qu'est-ce qu'un opérateur en mécanique quantique ?", a:["Outil mathématique qui agit sur la fonction d'onde","Instrument de mesure","Type de particule","État stationnaire"], correct:0, difficulty:2},
+  {q:"Que sont les nombres quantiques ?", a:["Nombres qui caractérisent l'état d'un système quantique","Nombres réels continus","Nombres complexes","Nombres entiers aléatoires"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le spin ?", a:["Moment cinétique intrinsèque des particules","Rotation physique","Orbite électronique","Charge magnétique"], correct:0, difficulty:2},
+  {q:"Quelle équation décrit les électrons relativistes ?", a:["Équation de Dirac","Équation de Schrödinger","Équation de Klein-Gordon","Équation de Pauli"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que le principe d'exclusion de Pauli ?", a:["Deux fermions identiques ne peuvent avoir les mêmes nombres quantiques","Les bosons se repoussent","Les électrons s'attirent","Les photons s'annulent"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un état stationnaire ?", a:["État d'énergie définie qui ne varie pas dans le temps","État au repos","État instable","État fondamental"], correct:0, difficulty:2},
+  {q:"Que décrit l'équation de Schrödinger dépendante du temps ?", a:["Évolution temporelle de la fonction d'onde","Énergie totale","Position exacte","Vitesse des particules"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que l'effet Hall quantique ?", a:["Quantification de la résistance Hall dans les semi-conducteurs","Effet tunnel","Superconductivité","Émission thermoionique"], correct:0, difficulty:3},
+  {q:"Quelle est la constante de Planck réduite ?", a:["ħ = h/2π","h","h²","2πh"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la quantification du moment angulaire ?", a:["Le moment angulaire prend des valeurs discrètes","Le moment angulaire est continu","Le moment angulaire est nul","Le moment angulaire est infini"], correct:0, difficulty:2},
+  {q:"Que sont les bosons et les fermions ?", a:["Deux types de particules avec statistiques différentes","Deux forces fondamentales","Deux états de la matière","Deux types d'ondes"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'approximation de Born-Oppenheimer ?", a:["Séparation des mouvements électroniques et nucléaires","Approximation non relativiste","Linéarisation des équations","Simplification du potentiel"], correct:0, difficulty:3},
+  {q:"Que décrit le hamiltonien d'un système ?", a:["L'énergie totale du système","La position","L'impulsion","Le spin"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'effet Casimir ?", a:["Force entre plaques due aux fluctuations du vide","Effet photoélectrique","Effet tunnel","Superposition quantique"], correct:0, difficulty:3},
+  {q:"Quelle inégalité définit le principe d'incertitude position-impulsion ?", a:["ΔxΔp ≥ ħ/2","ΔEΔt ≥ ħ/2","ΔxΔv ≥ ħ/2","ΔpΔt ≥ ħ/2"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la théorie quantique des champs ?", a:["Théorie qui combine mécanique quantique et relativité","Théorie des cordes","Mécanique classique","Électrodynamique classique"], correct:0, difficulty:3},
+  {q:"Que signifie la non-localité quantique ?", a:["Actions instantanées à distance","Localisation précise","Déterminisme","Continuité spatiale"], correct:0, difficulty:3}
+],
+// 3 Astronomie et Astrophysique - 30 questions
+[
+  {q:"Quelle est l'étoile la plus proche de la Terre ?", a:["Le Soleil","Proxima Centauri","Alpha Centauri","Sirius"], correct:0, difficulty:1},
+  {q:"Quelle est la planète la plus grande du système solaire ?", a:["Jupiter","Saturne","Neptune","Uranus"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'une année-lumière ?", a:["Distance parcourue par la lumière en un an","Temps que met la lumière du Soleil","Unité de temps","Mesure de luminosité"], correct:0, difficulty:1},
+  {q:"Quelle galaxie est la plus proche de la Voie Lactée ?", a:["Andromède","Galaxie du Triangle","Grand Nuage de Magellan","Galaxie naine du Sagittaire"], correct:0, difficulty:1},
+  {q:"Quel est le nom de notre galaxie ?", a:["Voie Lactée","Andromède","Galaxie du Sombrero","Galaxie du Tourbillon"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'une étoile à neutrons ?", a:["Résidu compact d'une supernova","Étoile en formation","Planète géante","Trou noir"], correct:0, difficulty:2},
+  {q:"Quelle est la couleur d'une étoile chaude ?", a:["Bleue","Rouge","Jaune","Orange"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la ceinture de Kuiper ?", a:["Région au-delà de Neptune contenant des corps glacés","Ceinture d'astéroïdes entre Mars et Jupiter","Anneaux de Saturne","Nuage d'Oort"], correct:0, difficulty:2},
+  {q:"Quelle force est responsable de l'effondrement des nuages interstellaires ?", a:["Gravité","Force magnétique","Force nucléaire","Force centrifuge"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un trou noir ?", a:["Objet si dense que même la lumière ne peut s'en échapper","Étoile morte","Planète géante","Nuage de gaz"], correct:0, difficulty:2},
+  {q:"Quelle est la séquence principale du diagramme HR ?", a:["Bande où les étoiles passent la majeure partie de leur vie","Évolution des galaxies","Formation des planètes","Cycle des taches solaires"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le fond diffus cosmologique ?", a:["Rayonnement fossile du Big Bang","Lumière des étoiles","Rayonnement gamma","Émission radio"], correct:0, difficulty:2},
+  {q:"Quelle est la loi de Hubble ?", a:["Les galaxies s'éloignent à une vitesse proportionnelle à leur distance","Loi de gravitation","Loi des vitesses orbitales","Loi de Wien"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'une supernova ?", a:["Explosion cataclysmique d'une étoile","Nouvelle étoile","Planète en formation","Astéroïde"], correct:0, difficulty:2},
+  {q:"Quelle est la planète la plus chaude du système solaire ?", a:["Vénus","Mercure","Mars","Jupiter"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la matière noire ?", a:["Matière invisible qui influence la gravité des galaxies","Gaz interstellaire","Poussière cosmique","Énergie du vide"], correct:0, difficulty:3},
+  {q:"Quelle est la durée de vie typique d'une étoile comme le Soleil ?", a:["Environ 10 milliards d'années","1 milliard d'années","100 millions d'années","1 trillion d'années"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un pulsar ?", a:["Étoile à neutrons en rotation rapide émettant des pulses","Planète pulsante","Étoile variable","Trou noir actif"], correct:0, difficulty:2},
+  {q:"Quelle est la théorie décrivant l'origine de l'Univers ?", a:["Big Bang","État stationnaire","Univers cyclique","Création divine"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que l'énergie noire ?", a:["Énergie responsable de l'accélération de l'expansion de l'Univers","Énergie des étoiles","Rayonnement cosmique","Énergie du vide quantique"], correct:0, difficulty:3},
+  {q:"Quelle est la composition principale du Soleil ?", a:["Hydrogène et hélium","Oxygène et carbone","Fer et nickel","Silicium et magnésium"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'une exoplanète ?", a:["Planète en dehors du système solaire","Planète naine","Satellite naturel","Astéroïde"], correct:0, difficulty:1},
+  {q:"Quelle est la magnitude apparente ?", a:["Luminosité perçue depuis la Terre","Luminosité intrinsèque","Taille de l'étoile","Distance de l'étoile"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la nucléosynthèse ?", a:["Formation des éléments dans les étoiles","Fusion nucléaire","Fission atomique","Combustion chimique"], correct:0, difficulty:3},
+  {q:"Quelle est la zone habitable d'un système stellaire ?", a:["Région où l'eau peut être liquide à la surface d'une planète","Zone des planètes géantes","Région proche de l'étoile","Zone externe du système"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un quasar ?", a:["Noyau galactique très lumineux alimenté par un trou noir","Étoile très brillante","Planète géante","Nébuleuse"], correct:0, difficulty:3},
+  {q:"Quelle est la vitesse de la lumière dans le vide ?", a:["Environ 300 000 km/s","150 000 km/s","1 million km/s","30 000 km/s"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que l'effet Doppler en astronomie ?", a:["Changement de fréquence dû au mouvement relatif","Changement de luminosité","Effet de gravitation","Déformation de l'espace-temps"], correct:0, difficulty:2},
+  {q:"Quelle est la durée d'une révolution de la Terre autour du Soleil ?", a:["365,25 jours","24 heures","30 jours","12 mois"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la constante de Hubble ?", a:["Taux d'expansion de l'Univers","Masse du Soleil","Distance Terre-Soleil","Âge de l'Univers"], correct:0, difficulty:3}
+],
+// 3 Grammaire Française - 30 questions
+[
+  {q:"Quel est le pluriel de 'ciel' dans 'le ciel de lit' ?", a:["ciels","cieux","ciel","ciels de lit"], correct:0, difficulty:2},
+  {q:"Quelle est la nature grammaticale de 'sus' dans 'courir sus aux ennemis' ?", a:["Préposition","Adverbe","Interjection","Conjonction"], correct:0, difficulty:3},
+  {q:"Quel est l'auxiliaire correct pour le verbe 'clore' ?", a:["Avoir","Être","Avoir ou être selon le contexte","Ni avoir ni être"], correct:0, difficulty:3},
+  {q:"Comment accorde-t-on 'la moitié' lorsqu'elle est suivie d'un complément ?", a:["L'accord se fait avec le complément","Toujours au singulier","Toujours au féminin singulier","Au masculin pluriel"], correct:0, difficulty:3},
+  {q:"Quelle est la fonction de 'dont' dans 'la femme dont je parle' ?", a:["Complément d'objet indirect de 'parler'","Complément du nom","Complément circonstanciel","Sujet"], correct:0, difficulty:2},
+  {q:"Quel est l'impératif de 'vouloir' à la 2e personne du pluriel ?", a:["veuillez","voulez","vouliez","veuiliez"], correct:0, difficulty:3},
+  {q:"Comment écrit-on 'des après-midi' au pluriel ?", a:["des après-midi","des après-midis","des après-midies","des après-midys"], correct:0, difficulty:2},
+  {q:"Quel est le participe passé de 'maudire' ?", a:["maudit","maudis","maudité","maudissant"], correct:0, difficulty:2},
+  {q:"Quelle est la valeur du subjonctif dans 'Il faut que tu viennes' ?", a:["Subjonctif d'obligation","Subjonctif de doute","Subjonctif de souhait","Subjonctif de concession"], correct:0, difficulty:2},
+  {q:"Comment analyse-t-on 'quoi' dans 'quoi qu'il arrive' ?", a:["Pronom relatif indéfini","Pronom interrogatif","Adverbe","Conjonction"], correct:0, difficulty:3},
+  {q:"Quelle est la fonction de 'y' dans 'Il y a du vent' ?", a:["Pronom adverbial explétif","Complément de lieu","Complément d'objet direct","Sujet apparent"], correct:0, difficulty:3},
+  {q:"Quel est le genre du mot 'orgue' au singulier ?", a:["Masculin","Féminin","Les deux selon le contexte","Neutre"], correct:0, difficulty:2},
+  {q:"Comment accorde-t-on 'gens' quand il est précédé de deux adjectifs ?", a:["Le dernier adjectif reste au masculin","Les deux adjectifs au féminin","Les deux au masculin","Selon le premier adjectif"], correct:0, difficulty:3},
+  {q:"Quelle est la construction correcte avec 'se rappeler' ?", a:["se rappeler quelque chose","se rappeler de quelque chose","se souvenir quelque chose","se remémorer de quelque chose"], correct:0, difficulty:2},
+  {q:"Quel est le temps du verbe dans 'qu'il eût fini' ?", a:["Subjonctif plus-que-parfait","Conditionnel passé","Subjonctif imparfait","Indicatif passé antérieur"], correct:0, difficulty:3},
+  {q:"Comment analyse-t-on 'voici' ?", a:["Présentatif composé de 'vois' et 'ci'","Adverbe","Préposition","Interjection"], correct:0, difficulty:3},
+  {q:"Quelle est la fonction de 'que' dans 'Je veux qu'il parte' ?", a:["Conjonction de subordination","Pronom relatif","Pronom interrogatif","Adverbe"], correct:0, difficulty:2},
+  {q:"Comment écrit-on le pluriel de 'gratte-ciel' ?", a:["gratte-ciel","grattes-ciel","gratte-ciels","grattes-ciels"], correct:0, difficulty:2},
+  {q:"Quelle est la valeur du conditionnel dans 'On dirait qu'il va pleuvoir' ?", a:["Conditionnel d'atténuation","Conditionnel de politesse","Conditionnel de futur dans le passé","Conditionnel d'hypothèse"], correct:0, difficulty:2},
+  {q:"Comment accorde-t-on 'nu' dans 'aller nu-pieds' ?", a:["Invariable","Accord avec le sujet","Accord avec 'pieds'","Toujours au masculin"], correct:0, difficulty:3},
+  {q:"Quelle est la nature de 'soit' dans 'soit... soit...' ?", a:["Conjonction de coordination","Adverbe","Verbe","Préposition"], correct:0, difficulty:2},
+  {q:"Comment analyse-t-on la construction 'c'est à toi de jouer' ?", a:["Tour présentatif avec infinitif","Phrase impersonnelle","Proposition infinitive","Construction passive"], correct:0, difficulty:3},
+  {q:"Quel est l'auxiliaire de 'apparaître' dans 'Il est apparu soudain' ?", a:["Être","Avoir","Les deux selon le sens","Ni l'un ni l'autre"], correct:0, difficulty:3},
+  {q:"Comment écrit-on 'des sans-abri' au pluriel ?", a:["des sans-abri","des sanss-abri","des sans-abris","des sanss-abris"], correct:0, difficulty:2},
+  {q:"Quelle est la fonction de 'davantage' dans 'Je préfère celui-ci davantage' ?", a:["Adverbe de quantité","Complément circonstanciel","Adjectif","Conjonction"], correct:0, difficulty:2},
+  {q:"Comment accorde-t-on le participe passé avec 'on' inclusif ?", a:["Accord avec le genre et nombre représentés","Toujours masculin singulier","Toujours féminin pluriel","Selon le verbe"], correct:0, difficulty:3},
+  {q:"Quelle est la valeur de l'imparfait dans 'Un peu plus, tu tombais' ?", a:["Imparfait d'hypothèse","Imparfait de description","Imparfait d'habitude","Imparfait de durée"], correct:0, difficulty:3},
+  {q:"Comment analyse-t-on 'quoi que' dans 'quoi que tu fasses' ?", a:["Locution conjonctive","Pronom relatif","Adverbe interrogatif","Conjonction de coordination"], correct:0, difficulty:3},
+  {q:"Quel est le genre du mot 'pétale' ?", a:["Masculin","Féminin","Les deux selon les régions","Neutre"], correct:0, difficulty:2},
+  {q:"Comment construit-on la négation avec 'guère' ?", a:["ne... guère","guère ne","guère... pas","ne guère"], correct:0, difficulty:2}
+],
+// 3 Lois Françaises et Sénégalaises - 30 questions
+[
+  {q:"Quel est l'acte fondateur de la Ve République française ?", a:["La Constitution du 4 octobre 1958","La Déclaration des Droits de l'Homme","Le Traité de Rome","Le Code Civil"], correct:0, difficulty:1},
+  {q:"Quelle est la Constitution actuelle du Sénégal ?", a:["Constitution du 1er janvier 2001","Constitution du 20 août 1960","Constitution du 7 mars 1963","Constitution du 22 janvier 2001"], correct:0, difficulty:2},
+  {q:"Quel principe constitutionnel français établit la séparation des Églises et de l'État ?", a:["La laïcité","La liberté religieuse","La neutralité","La concordance"], correct:0, difficulty:2},
+  {q:"Quel est l'équivalent sénégalais du Conseil d'État français ?", a:["Le Conseil d'État du Sénégal","La Cour Suprême","Le Conseil Constitutionnel","La Haute Cour de Justice"], correct:0, difficulty:3},
+  {q:"Quelle loi française encadre la protection des données personnelles ?", a:["Loi Informatique et Libertés de 1978","Loi pour la Confiance dans l'Économie Numérique","Loi Godfrain","Loi Hadopi"], correct:0, difficulty:2},
+  {q:"Quel code sénégalais régit le droit des affaires ?", a:["Code des Obligations Civiles et Commerciales","Code du Commerce","Code des Investissements","Code des Sociétés Commerciales"], correct:0, difficulty:3},
+  {q:"Quelle est la durée du mandat présidentiel au Sénégal ?", a:["5 ans","7 ans","6 ans","4 ans"], correct:0, difficulty:1},
+  {q:"Quel principe du droit français interdit de se faire justice soi-même ?", a:["Le principe de l'interdiction des justices privées","L'état de nécessité","La légitime défense","L'ordre public"], correct:0, difficulty:2},
+  {q:"Quelle institution sénégalaise est garante des libertés individuelles ?", a:["Le Comité de Veille pour les Libertés Individuelles","La Cour Suprême","Le Médiateur de la République","Le Conseil Constitutionnel"], correct:0, difficulty:3},
+  {q:"Quelle loi française reconnaît le viol conjugal comme crime ?", a:["Loi du 4 avril 2006","Loi du 15 juin 2000","Loi du 9 juillet 2010","Loi du 23 décembre 1980"], correct:0, difficulty:3},
+  {q:"Quel est le régime matrimonial légal au Sénégal en l'absence de contrat ?", a:["La séparation de biens","La communauté réduite aux acquêts","La communauté universelle","La participation aux acquêts"], correct:0, difficulty:3},
+  {q:"Quelle autorité française contrôle la constitutionnalité des lois ?", a:["Le Conseil Constitutionnel","Le Conseil d'État","La Cour de Cassation","Le Sénat"], correct:0, difficulty:2},
+  {q:"Quelle loi sénégalaise fixe l'organisation de la justice ?", a:["Loi organique n°2008-35 du 7 août 2008","Loi n°65-50 du 21 juin 1965","Loi n°72-61 du 12 juin 1972","Loi n°92-24 du 30 mai 1992"], correct:0, difficulty:3},
+  {q:"Quel principe français impose la présomption d'innocence ?", a:["Article 9 de la Déclaration des Droits de l'Homme","Article 16 du Code Civil","Article 111-1 du Code Pénal","Article 66 de la Constitution"], correct:0, difficulty:2},
+  {q:"Quelle institution sénégalaise est compétente pour les contentieux administratifs ?", a:["Le Conseil d'État","La Cour Suprême","La Cour d'Appel","Le Tribunal Départemental"], correct:0, difficulty:2},
+  {q:"Quelle loi française a aboli la peine de mort ?", a:["Loi Badinter du 9 octobre 1981","Loi du 18 juin 1966","Loi du 25 février 1986","Loi du 15 juillet 1975"], correct:0, difficulty:1},
+  {q:"Quel code sénégalais régit le droit de la famille ?", a:["Code de la Famille","Code Civil","Code des Personnes et de la Famille","Code du Statut Personnel"], correct:0, difficulty:2},
+  {q:"Quel est l'âge de la majorité légale en France ?", a:["18 ans","21 ans","16 ans","20 ans"], correct:0, difficulty:1},
+  {q:"Quelle loi sénégalaise réglemente la nationalité ?", a:["Loi n°61-10 du 7 mars 1961","Loi n°72-61 du 12 juin 1972","Loi n°89-42 du 26 décembre 1989","Loi n°2001-02 du 15 janvier 2001"], correct:0, difficulty:3},
+  {q:"Quel principe constitutionnel français garantit l'autonomie universitaire ?", a:["L'autonomie universitaire","La liberté académique","L'indépendance des enseignants-chercheurs","La libre administration des universités"], correct:0, difficulty:3},
+  {q:"Quelle institution sénégalaise contrôle les finances publiques ?", a:["La Cour des Comptes","L'Inspection Générale d'État","La Direction du Trésor","Le Ministère des Finances"], correct:0, difficulty:2},
+  {q:"Quelle loi française a créé le PACS ?", a:["Loi du 15 novembre 1999","Loi du 17 mai 2013","Loi du 23 juin 2006","Loi du 4 mars 2002"], correct:0, difficulty:2},
+  {q:"Quel est le statut officiel des langues nationales au Sénégal ?", a:["Reconnues mais le français reste langue officielle","Cose officielles avec le français","Aucune reconnaissance officielle","Seulement le wolof est reconnu"], correct:0, difficulty:2},
+  {q:"Quel principe français interdit la rétroactivité des lois pénales ?", a:["Le principe de non-rétroactivité de la loi pénale","La prescription","La loi du plus fort","L'autorité de la chose jugée"], correct:0, difficulty:2},
+  {q:"Quelle loi sénégalaise organise la décentralisation ?", a:["Loi n°96-06 du 22 mars 1996","Loi n°72-02 du 1er février 1972","Loi n°90-35 du 8 octobre 1990","Loi n°2013-10 du 28 décembre 2013"], correct:0, difficulty:3},
+  {q:"Quelle autorité française peut dissoudre l'Assemblée Nationale ?", a:["Le Président de la République","Le Premier ministre","Le Président du Sénat","Le Conseil Constitutionnel"], correct:0, difficulty:2},
+  {q:"Quel est le régime de la propriété foncière au Sénégal selon le Code du Domaine National ?", a:["La terre appartient à l'État","La propriété privée absolue","Le système féodal","La propriété collective"], correct:0, difficulty:3},
+  {q:"Quelle loi française a instauré le divorce par consentement mutuel ?", a:["Loi du 11 juillet 1975","Loi du 20 septembre 1792","Loi du 18 avril 1886","Loi du 26 mai 2004"], correct:0, difficulty:2},
+  {q:"Quelle institution sénégalaise est compétente pour le contentieux électoral ?", a:["Le Conseil Constitutionnel","La Cour Suprême","Le Conseil Économique et Social","La Commission Électorale Nationale Autonome"], correct:0, difficulty:2},
+  {q:"Quel principe français garantit l'indépendance de la justice ?", a:["Le principe d'indépendance de l'autorité judiciaire","La séparation des pouvoirs","L'autonomie financière des tribunaux","La souveraineté judiciaire"], correct:0, difficulty:2}
+],
+// 3 Finance et Économie - 30 questions
+[
+  {q:"Qu'est-ce que le PIB ?", a:["Produit Intérieur Brut","Produit Industriel de Base","Patrimoine International Brut","Pouvoir d'Investissement de Base"], correct:0, difficulty:1},
+  {q:"Quelle est la mission principale de la BCE ?", a:["Maintenir la stabilité des prix","Créer de l'emploi","Financer les États membres","Réguler les banques commerciales"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'effet de levier ?", a:["Utilisation de capitaux empruntés pour amplifier les rendements","Augmentation automatique des prix","Mécanisme de réduction des risques","Système de garantie des dépôts"], correct:0, difficulty:2},
+  {q:"Quel indicateur mesure l'inflation dans la zone euro ?", a:["IPCH (Indice des Prix à la Consommation Harmonisé)","PIB réel","Taux de chômage","Balance commerciale"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un produit dérivé ?", a:["Instrument financier dont la valeur dépend d'un actif sous-jacent","Produit de luxe","Action privilégiée","Obligation d'État"], correct:0, difficulty:2},
+  {q:"Quelle théorie économique prône la non-intervention de l'État ?", a:["Le libéralisme économique","Le keynésianisme","Le marxisme","Le socialisme"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la politique monétaire restrictive ?", a:["Politique qui vise à réduire la masse monétaire","Politique de baisse des taux directeurs","Politique de relance économique","Politique d'austérité budgétaire"], correct:0, difficulty:2},
+  {q:"Quel est le principal risque des obligations ?", a:["Risque de défaut","Risque de change","Risque de liquidité","Risque opérationnel"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la courbe des taux ?", a:["Représentation graphique des taux d'intérêt selon leur échéance","Courbe de croissance économique","Courbe de Lorenz","Courbe de Phillips"], correct:0, difficulty:2},
+  {q:"Quel économiste est considéré comme le père de la macroéconomie moderne ?", a:["John Maynard Keynes","Adam Smith","Karl Marx","Milton Friedman"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que le coefficient de Gini ?", a:["Mesure des inégalités de revenus","Indicateur de croissance","Mesure de la pauvreté","Ratio d'endettement"], correct:0, difficulty:2},
+  {q:"Quelle est la fonction principale des marchés financiers ?", a:["Faciliter la rencontre entre offre et demande de capitaux","Garantir les profits","Contrôler l'inflation","Réguler les banques"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que le quantitative easing ?", a:["Politique d'assouplissement quantitatif de la banque centrale","Restriction quantitative du crédit","Mesure de contrôle des changes","Politique de rigueur budgétaire"], correct:0, difficulty:3},
+  {q:"Quel concept décrit la relation inverse entre inflation et chômage ?", a:["Courbe de Phillips","Loi d'Okun","Paradoxe d'Allais","Effet Fisher"], correct:0, difficulty:2},
+  {q:"Qu'est-ce qu'un hedge fund ?", a:["Fonds d'investissement non réglementé utilisant des stratégies complexes","Fonds de pension","Fonds indiciel","Fonds monétaire"], correct:0, difficulty:2},
+  {q:"Quelle institution supervise les banques en France ?", a:["ACPR (Autorité de Contrôle Prudentiel et de Résolution)","Banque de France","AMF","DGCCRF"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la destruction créatrice selon Schumpeter ?", a:["Processus où les innovations rendent obsolètes les anciennes technologies","Crise économique cyclique","Effondrement boursier","Dévaluation compétitive"], correct:0, difficulty:3},
+  {q:"Quel est le principal outil de politique monétaire de la BCE ?", a:["Taux directeurs","Réserves obligatoires","Opérations d'open market","Contrôle du crédit"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la valeur ajoutée ?", a:["Différence entre la production et les consommations intermédiaires","Bénéfice net","Chiffre d'affaires","Excédent brut d'exploitation"], correct:0, difficulty:2},
+  {q:"Quelle est la différence entre actions et obligations ?", a:["Actions : capitaux propres ; Obligations : dette","Actions : court terme ; Obligations : long terme","Actions : risqué ; Obligations : sans risque","Actions : privé ; Obligations : public"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que le risque systémique ?", a:["Risque d'effondrement de tout le système financier","Risque spécifique à une entreprise","Risque de change","Risque de liquidité"], correct:0, difficulty:2},
+  {q:"Quel indicateur mesure la santé économique d'un pays ?", a:["PIB par habitant","Taux de change","Indice boursier","Masse monétaire"], correct:0, difficulty:1},
+  {q:"Qu'est-ce que la théorie des avantages comparatifs ?", a:["Théorie selon laquelle chaque pays a intérêt à se spécialiser","Théorie du libre-échange absolu","Théorie protectionniste","Théorie monétariste"], correct:0, difficulty:3},
+  {q:"Quel est le rôle du FMI ?", a:["Assurer la stabilité du système monétaire international","Financer le développement","Contrôler les banques centrales","Réguler le commerce mondial"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le multiplicateur keynésien ?", a:["Effet d'entraînement d'une injection de revenus dans l'économie","Effet de levier financier","Ratio dette/PIB","Coefficient de capitalisation"], correct:0, difficulty:3},
+  {q:"Quelle est la mission de l'AMF ?", a:["Protéger l'épargne et réguler les marchés financiers","Contrôler les banques","Superviser les assurances","Réguler la concurrence"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la stagflation ?", a:["Situation combinant inflation et stagnation économique","Déflation et croissance","Inflation et plein emploi","Récession et baisse des prix"], correct:0, difficulty:2},
+  {q:"Quel principe décrit la relation entre risque et rendement ?", a:["Plus le risque est élevé, plus le rendement attendu est important","Le risque et le rendement sont inversement proportionnels","Le rendement est indépendant du risque","Le risque n'affecte pas le rendement à long terme"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le shadow banking ?", a:["Système d'intermédiation financière parallèle au système bancaire traditionnel","Banques clandestines","Système bancaire informel","Banques en ligne"], correct:0, difficulty:3},
+  {q:"Quelle est la différence entre microéconomie et macroéconomie ?", a:["Micro : comportements individuels ; Macro : économie globale","Micro : long terme ; Macro : court terme","Micro : théorie ; Macro : pratique","Micro : entreprises ; Macro : États"], correct:0, difficulty:1}
+],
+// 3 Religions du Monde - 30 questions
+[
+  {q:"Quelle est la sourate du Coran qui n'emploie jamais le nom d'Allah ?", a:["Sourate Al-Qalam","Sourate Ar-Rahman","Sourate Al-Fatiha","Sourate Al-Ikhlas"], correct:0, difficulty:3},
+  {q:"Dans la théologie chrétienne, quel concile a défini le dogme de la Trinité ?", a:["Concile de Nicée-Constantinople","Concile de Trente","Concile de Vatican II","Concile d'Éphèse"], correct:0, difficulty:3},
+  {q:"Quel est le nom du concept kémétique désignant l'ordre cosmique et la vérité ?", a:["Maât","Isfet","Heh","Ankh"], correct:0, difficulty:3},
+  {q:"Dans le judaïsme, quelle est la différence entre la Mishna et la Gemara ?", a:["Mishna: loi orale; Gemara: commentaire de la Mishna","Mishna: commentaire; Gemara: loi écrite","Mishna: texte biblique; Gemara: texte talmudique","Mishna: poésie; Gemara: prose"], correct:0, difficulty:3},
+  {q:"Quel imam chiite est considéré comme 'occulte' et reviendra à la fin des temps ?", a:["Muhammad al-Mahdi","Ali al-Rida","Hussein ibn Ali","Ja'far al-Sadiq"], correct:0, difficulty:3},
+  {q:"Dans le bouddhisme, quelle est la différence entre Theravada et Mahayana ?", a:["Theravada: voie des anciens; Mahayana: grand véhicule","Theravada: grand véhicule; Mahayana: voie des anciens","Theravada: Tibet; Mahayana: Sri Lanka","Theravada: tantrisme; Mahayana: zen"], correct:0, difficulty:3},
+  {q:"Quelle école de philosophie hindoue enseigne le non-dualisme absolu ?", a:["Advaita Vedanta","Dvaita","Vishishtadvaita","Samkhya"], correct:0, difficulty:3},
+  {q:"Dans le zoroastrisme, quel est le nom de l'esprit du mal opposé à Ahura Mazda ?", a:["Angra Mainyu","Mithra","Vohu Manah","Ameretat"], correct:0, difficulty:3},
+  {q:"Quel prophète biblique est appelé 'Khalil Allah' (ami de Dieu) dans le Coran ?", a:["Abraham","Moïse","David","Joseph"], correct:0, difficulty:2},
+  {q:"Dans le christianisme orthodoxe, quelle est la signification théologique de l'énergie incréée ?", a:["Manifestation divine distincte de l'essence divine","Création du Saint-Esprit","Force angélique","Miracle eucharistique"], correct:0, difficulty:3},
+  {q:"Quel est le nom du livre sacré du jaïnisme ?", a:["Agamas","Vedas","Tripitaka","Avesta"], correct:0, difficulty:3},
+  {q:"Dans l'islam, quelle est la différence entre isnad et matn ?", a:["Isnad: chaîne de transmission; Matn: contenu du hadith","Isnad: contenu; Matn: transmission","Isnad: authenticité; Matn: faiblesse","Isnad: abrogation; Matn: révélation"], correct:0, difficulty:3},
+  {q:"Quelle hérésie chrétienne niait la nature divine du Christ ?", a:["Arianisme","Nestorianisme","Monophysisme","Pélagianisme"], correct:0, difficulty:3},
+  {q:"Dans le judaïsme kabbalistique, quelle est la signification des sefirot ?", a:["Émanations divines through lesquelles Dieu se révèle","Anges gardiens","Noms de Dieu","Lois noahides"], correct:0, difficulty:3},
+  {q:"Quel est le nom du concept sikh désignant le dieu suprême sans attributs ?", a:["Nirguna Brahman","Ik Onkar","Waheguru","Guru Granth"], correct:0, difficulty:3},
+  {q:"Dans le shintoïsme, quel est le nom des esprits ou dieux habitant toute chose ?", a:["Kami","Yokai","Oni","Tengu"], correct:0, difficulty:2},
+  {q:"Quelle école bouddhiste utilise principalement les koans comme méthode d'enseignement ?", a:["Zen Rinzai","Zen Soto","Tibétain","Terre Pure"], correct:0, difficulty:3},
+  {q:"Dans le manichéisme, quel est le principe de la lumière opposé aux ténèbres ?", a:["Père de Grandeur","Roi des Ténèbres","Jesus Splendour","Mani"], correct:0, difficulty:3},
+  {q:"Quel est le nom du calendrier liturgique dans la tradition copte ?", a:["Calendrier d'Alexandrie","Calendrier de Nicée","Calendrier julien révisé","Calendrier de Cyrille"], correct:0, difficulty:3},
+  {q:"Dans le bahaïsme, quel est le concept de révélation progressive ?", a:["Les religions se succèdent dans un plan divin unique","L'islam est la religion finale","Toutes les religions sont fausses","Seule la raison doit guider"], correct:0, difficulty:3},
+  {q:"Quelle est la différence entre sunnisme et chiisme concernant la succession du Prophète ?", a:["Sunnisme: élection; Chiisme: désignation divine","Sunnisme: héréditaire; Chiisme: élective","Sunnisme: militaire; Chiisme: civile","Sunnisme: temporelle; Chiisme: spirituelle"], correct:0, difficulty:2},
+  {q:"Dans le mormonisme, quel est le nom des tablettes d'or traduites par Joseph Smith ?", a:["Livre de Mormon","Perle de Grand Prix","Doctrine et Alliances","Testaments"], correct:0, difficulty:2},
+  {q:"Quel est le concept vedantique de la réalité ultime au-delà des dualités ?", a:["Brahman","Atman","Maya","Karma"], correct:0, difficulty:3},
+  {q:"Dans le christianisme, quelle est la différence entre transsubstantiation et consubstantiation ?", a:["Trans: changement de substance; Consu: présence avec le pain","Trans: symbolique; Consu: réelle","Trans: luthérienne; Consu: catholique","Trans: orientale; Consu: occidentale"], correct:0, difficulty:3},
+  {q:"Quel est le nom des écritures gnostiques découvertes à Nag Hammadi ?", a:["Bibliothèque de Nag Hammadi","Manuscrits de Qumran","Codex Sinaiticus","Papyrus d'Oxyrhynque"], correct:0, difficulty:3},
+  {q:"Dans le jaïnisme, quel est le voeu de non-violence absolue ?", a:["Ahimsa","Anekantavada","Aparigraha","Satya"], correct:0, difficulty:2},
+  {q:"Quelle tradition soufie utilise la danse tournoyante comme pratique spirituelle ?", a:["Mevlevi","Naqshbandi","Qadiri","Chisti"], correct:0, difficulty:3},
+  {q:"Dans le shinto, quel est le nom du sanctuaire le plus important à Ise ?", a:["Naikū","Izumo","Itsukushima","Fushimi"], correct:0, difficulty:3},
+  {q:"Quelle est la différence entre les conceptions catholique et orthodoxe du Filioque ?", a:["Catholique: Esprit procède du Père et du Fils; Orthodoxe: du Père seulement","Orthodoxe: du Père et du Fils; Catholique: du Père seulement","Catholique: du Fils seulement; Orthodoxe: du Père et du Fils","Orthodoxe: du Fils; Catholique: du Père"], correct:0, difficulty:3},
+  {q:"Dans le zoroastrisme, quel est le jugement après la mort où les actions sont pesées ?", a:["Pont de Chinvat","Jour de Résurrection","Balance de Maât","Jugement d'Osiris"], correct:0, difficulty:3}
+],
+ // 3 Nature et Animaux - 30 questions
+[
+  {q:"Quel est le mécanisme évolutif par lequel des espèces différentes développent des caractéristiques similaires ?", a:["Convergence évolutive","Spéciation sympatrique","Dérive génétique","Coevolution"], correct:0, difficulty:3},
+  {q:"Chez les cétacés, quelle est la fonction des mélons ?", a:["Focaliser les ondes sonores pour l'écholocalisation","Stockage de graisse","Thermorégulation","Flottabilité"], correct:0, difficulty:3},
+  {q:"Quel phénomène botanique permet aux bambous de fleurir simultanément sur de vastes territoires ?", a:["Floraison synchrone","Photosensibilité","Allélopathie","Vernalisation"], correct:0, difficulty:3},
+  {q:"Quelle est la particularité métabolique du ratel (mellivore) face au venin de serpent ?", a:["Résistance aux neurotoxines","Production d'antivenin","Immunité acquise","Tolérance à l'apoptose"], correct:0, difficulty:3},
+  {q:"Quel mécanisme permet aux tardigrades de survivre en cryptobiose ?", a:["Production de tréhalose","Anhydrobiose complète","Cristallisation cellulaire","Métabolisme anaérobie"], correct:0, difficulty:3},
+  {q:"Chez les poulpes, quelle est la fonction des chromatophores ?", a:["Changement de couleur et camouflage","Respiration cutanée","Détection chimique","Production d'encre"], correct:0, difficulty:2},
+  {q:"Quel arbre produit la samare, un fruit ailé adapté à la dispersion par le vent ?", a:["Érable","Chêne","Hêtre","Saule"], correct:0, difficulty:2},
+  {q:"Quelle est la stratégie de chasse unique des fourmis légionnaires du genre Eciton ?", a:["Chasse en essaim nomade","Pièges à fosse","Symbiose avec des champignons","Agriculture de pucerons"], correct:0, difficulty:3},
+  {q:"Quel phénomène océanographique crée les zones mortes privées d'oxygène ?", a:["Eutrophisation","Upwelling","Salinification","Thermocline"], correct:0, difficulty:3},
+  {q:"Chez les oiseaux, quelle est la fonction de la glande uropygienne ?", a:["Sécrétion de substances imperméabilisantes","Production d'enzymes digestives","Stockage de calcium","Détoxification"], correct:0, difficulty:2},
+  {q:"Quel est le mécanisme de défense des concombres de mer ?", a:["Éviscération","Autotomie","Crypsis","Thanatose"], correct:0, difficulty:3},
+  {q:"Quelle plante utilise le mécanisme de thermogenèse pour attirer les pollinisateurs ?", a:["Arum titan","Rafflésie","Welwitschia","Hydnora"], correct:0, difficulty:3},
+  {q:"Quel est le nom du phénomène par lequel les arbres communiquent par réseaux mycéliens ?", a:["Wood Wide Web","Rhizocommunication","Phytosignaling","Arboreal network"], correct:0, difficulty:3},
+  {q:"Chez les poissons abyssaux, quelle adaptation permet la production de lumière ?", a:["Bioluminescence par symbiose bactérienne","Phosphorescence","Fluorescence","Triboluminescence"], correct:0, difficulty:2},
+  {q:"Quel est le cycle de vie complexe des limaces de mer sacoglosses ?", a:["Kléptoplastie","Métamorphose complète","Alternance de générations","Parthénogenèse"], correct:0, difficulty:3},
+  {q:"Quel oiseau utilise l'effet Coandă pour voler à travers les narrow gorges ?", a:["Martinets","Colibris","Faucons","Hirondelles"], correct:0, difficulty:3},
+  {q:"Quelle est la stratégie reproductrice du coucou gris ?", a:["Parasitisme de couvée","Nidification coopérative","Polyandrie successive","Léchage des œufs"], correct:0, difficulty:2},
+  {q:"Quel mécanisme permet aux arbres de pomper l'eau jusqu'à 100 mètres de haut ?", a:["Tension-cohésion-adhésion","Pression racinaire active","Capillarité simple","Transpiration différentielle"], correct:0, difficulty:3},
+  {q:"Quelle est la particularité du système visuel des mantises religieuses ?", a:["Vision trinoculaire stéréoscopique","Détection des UV","Vision à 360 degrés","Perception de la polarisation"], correct:0, difficulty:3},
+  {q:"Quel phénomène écologique décrit l'effet des loups sur la régénération des forêts ?", a:["Cascade trophique","Succession écologique","Écotone","Guildes fonctionnelles"], correct:0, difficulty:3},
+  {q:"Quelle adaptation permet aux poissons des grottes de naviguer dans l'obscurité totale ?", a:["Électrolocalisation","Écholocation","Lignes latérales hypersensibles","Vision infrarouge"], correct:0, difficulty:3},
+  {q:"Quel est le mécanisme de défense chimique des dendrobates ?", a:["Sécrétion de batrachotoxine","Production d'acide formique","Alcaloïdes pyrrolizidiniques","Glycosides cyanogènes"], correct:0, difficulty:3},
+  {q:"Quelle stratégie utilisent les plantes carnivores du genre Nepenthes ?", a:["Pièges passifs à urnes","Pièges actifs à mâchoires","Pièges collants","Pièges à aspiration"], correct:0, difficulty:2},
+  {q:"Quel est le phénomène migratoire le plus long du règne animal ?", a:["Migration de la sterne arctique","Migration des baleines à bosse","Migration des monarques","Migration des saumons"], correct:0, difficulty:2},
+  {q:"Quelle est la fonction des statocystes chez les méduses ?", a:["Organes d'équilibre","Cellules urticantes","Système digestif","Organes reproducteurs"], correct:0, difficulty:3},
+  {q:"Quel mécanisme permet aux tardigrades de réparer leur ADN après dessiccation ?", a:["Protéines Dsup uniques","Enzymes photolyases","Systèmes BER avancés","Réparation par recombination"], correct:0, difficulty:3},
+  {q:"Quelle est la stratégie de survie des artémias en milieu hypersalin ?", a:["Osmorégulation via pompes ioniques","Entrée en cryptobiose","Excrétion active de sel","Synthèse de glycérol"], correct:0, difficulty:3},
+  {q:"Quel phénomène explique la synchronisation des lucioles ?", a:["Flash synchronisé par couplage phase","Photoréponse collective","Rythmes circadiens","Communication chimique"], correct:0, difficulty:3},
+  {q:"Quelle adaptation permet aux gerbilles de survivre sans boire ?", a:["Production métabolique d'eau","Recyclage urinaire maximal","Absorption cutanée","Rétention d'eau fécale"], correct:0, difficulty:3},
+  {q:"Quel est le mécanisme de navigation des tortues marines lors de leur migration transocéanique ?", a:["Magnétoréception","Navigation céleste","Olfaction à longue distance","Mémoire génétique des courants"], correct:0, difficulty:3}
+],
+// Logique - 30 questions
+[
+  {q:"Qui est considéré comme le fondateur de la logique formelle ?", a:["Aristote","Platon","Socrate","Descartes"], correct:0, difficulty:1},
+  {q:"Quel est l'ouvrage principal d'Aristote sur la logique ?", a:["L'Organon","La Métaphysique","L'Éthique à Nicomaque","La Physique"], correct:0, difficulty:1},
+  {q:"Qu'est-ce qu'un syllogisme ?", a:["Un raisonnement composé de deux prémisses et une conclusion","Une contradiction","Un paradoxe","Une tautologie"], correct:0, difficulty:1},
+  {q:"Combien de types de propositions reconnaît la logique aristotélicienne ?", a:["4 (A, E, I, O)","3 (vrai, faux, indéterminé)","2 (universelle, particulière)","5 (A, E, I, O, U)"], correct:0, difficulty:1},
+  {q:"Que signifie une proposition de type A ?", a:["Tout S est P","Aucun S n'est P","Quelque S est P","Quelque S n'est pas P"], correct:0, difficulty:1},
+  {q:"Quelle est la forme d'une proposition de type E ?", a:["Aucun S n'est P","Tout S est P","Quelque S est P","Quelque S n'est pas P"], correct:0, difficulty:1},
+  {q:"Que désignent les termes 'majeur', 'moyen' et 'mineur' dans un syllogisme ?", a:["Les trois termes qui apparaissent dans les prémisses et conclusion","Les trois propositions","Les trois types de raisonnement","Les trois figures"], correct:0, difficulty:2},
+  {q:"Combien de figures syllogistiques reconnaît Aristote ?", a:["3","4","2","5"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le dictum de omni et nullo ?", a:["Le principe fondamental des syllogismes de première figure","Un paradoxe logique","Une règle de conversion","Un principe métaphysique"], correct:0, difficulty:3},
+  {q:"Quel est un exemple de syllogisme valide de première figure ?", a:["Barbara (AAA-1)","Celarent (EAE-1)","Les deux","Aucun"], correct:2, difficulty:2},
+  {q:"Que signifie le mode 'Barbara' ?", a:["Un syllogisme de première figure avec trois propositions universelles affirmatives","Un syllogisme de deuxième figure","Un syllogisme avec une conclusion négative","Un syllogisme invalide"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le carré logique ou carré des oppositions ?", a:["Un diagramme montrant les relations entre les quatre types de propositions","Un carré magique","Un tableau de vérité","Un diagramme de Venn"], correct:0, difficulty:2},
+  {q:"Quelle est la relation entre les propositions A et E dans le carré logique ?", a:["Contraires","Contradictoires","Subcontraires","Subalternes"], correct:0, difficulty:2},
+  {q:"Que signifie la relation de contradiction dans le carré logique ?", a:["Les deux propositions ne peuvent être vraies ensemble ni fausses ensemble","Les deux peuvent être vraies mais pas fausses","Les deux peuvent être fausses mais pas vraies","L'une implique l'autre"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la conversion en logique aristotélicienne ?", a:["L'échange du sujet et du prédicat dans une proposition","Le changement de figure","Le passage d'une prémisse à l'autre","La modification de la qualité"], correct:0, difficulty:2},
+  {q:"Quelle proposition peut être convertie simplement ?", a:["E et I","A et O","A et E","Toutes"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que la réduction des syllogismes ?", a:["La démonstration de la validité des autres figures à partir de la première","La simplification d'un syllogisme","La conversion des propositions","L'élimination des termes"], correct:0, difficulty:3},
+  {q:"Quel philosophe a systématisé la logique aristotélicienne au Moyen Âge ?", a:["Pierre Abélard","Thomas d'Aquin","Augustin","Boèce"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la supposition dans la logique médiévale ?", a:["La référence d'un terme dans une proposition","La vérité d'une proposition","La validité d'un syllogisme","La conversion des termes"], correct:0, difficulty:3},
+  {q:"Que critique la logique moderne dans la logique aristotélicienne ?", a:["L'engagement existential implicite dans les propositions universelles","Le carré des oppositions","L'usage des syllogismes","La distinction sujet-prédicat"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le problème de l'engagement existential ?", a:["Les propositions universelles impliquent l'existence de leur sujet","Les syllogismes sont circulaires","Les conversions sont invalides","Les figures sont arbitraires"], correct:0, difficulty:3},
+  {q:"Comment la logique aristotélicienne traite-t-elle les propositions modales ?", a:["Elle distingue différents types de nécessité et de possibilité","Elle les ignore","Elle les réduit aux propositions assertoriques","Elle les considère comme invalides"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que le syllogisme disjonctif ?", a:["Un syllogisme avec une prémisse disjonctive","Un syllogisme de deuxième figure","Un syllogisme hypothétique","Un syllogisme modal"], correct:0, difficulty:2},
+  {q:"Quelle est la différence entre déduction et induction chez Aristote ?", a:["La déduction va du général au particulier, l'induction du particulier au général","La déduction est certaine, l'induction probable","Les deux sont certaines","Les deux sont probables"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'epagogè (ἐπαγωγή) chez Aristote ?", a:["L'induction par énumération complète","La déduction syllogistique","La démonstration","La dialectique"], correct:0, difficulty:3},
+  {q:"Comment Aristote définit-il la science démonstrative ?", a:["Un système déductif partant de prémisses premières et nécessaires","Un ensemble de croyances probables","Une collection d'observations","Un système hypothético-déductif"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que les catégories aristotéliciennes ?", a:["Les genres suprêmes de l'être","Les types de syllogismes","Les figures du raisonnement","Les modes de démonstration"], correct:0, difficulty:2},
+  {q:"Combien y a-t-il de catégories chez Aristote ?", a:["10","4","8","12"], correct:0, difficulty:1},
+  {q:"Quelle est l'importance de la logique dans le système aristotélicien ?", a:["Elle est l'instrument (organon) de toute science","Elle est une science particulière","Elle est une technique rhétorique","Elle est une discipline métaphysique"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le principe de non-contradiction selon Aristote ?", a:["Une chose ne peut être et ne pas être en même temps sous le même rapport","Toute proposition est soit vraie soit fausse","Tout effet a une cause","Le tout est plus grand que la partie"], correct:0, difficulty:1}
+],
+// 21 Métaphysique - 30 questions
+[
+  {q:"Qu'est-ce que la métaphysique étudie principalement ?", a:["L'être en tant qu'être","La physique quantique","La morale","L'esthétique"], correct:0, difficulty:1},
+  {q:"Qui a inventé le terme 'métaphysique' ?", a:["Andronicos de Rhodes","Aristote","Platon","Socrate"], correct:0, difficulty:2},
+  {q:"Que signifie littéralement 'métaphysique' ?", a:["Après la physique","Au-delà de la physique","Avant la physique","Contre la physique"], correct:0, difficulty:1},
+  {q:"Quel est le problème métaphysique central de l'être et de l'apparaître ?", a:["La relation entre réalité et apparence","La causalité","Le temps","L'espace"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'ontologie ?", a:["La science de l'être en général","L'étude de la connaissance","La théorie des valeurs","L'analyse du langage"], correct:0, difficulty:1},
+  {q:"Quelle question fondamentale pose la métaphysique ?", a:["Pourquoi y a-t-il quelque chose plutôt que rien ?","Comment connaître la vérité ?","Qu'est-ce que le bien ?","Comment agir moralement ?"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la distinction entre substance et accident ?", a:["Ce qui existe par soi-même vs ce qui existe dans autre chose","Le nécessaire et le contingent","Le réel et l'idéal","Le matériel et le spirituel"], correct:0, difficulty:2},
+  {q:"Quelle est la théorie des formes ou idées de Platon ?", a:["Les réalités intelligibles éternelles dont le monde sensible est copie","Les concepts de l'esprit humain","Les lois de la nature","Les catégories de l'entendement"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que l'hylémorphisme aristotélicien ?", a:["La théorie de la matière et de la forme","La doctrine des quatre causes","La physique du mouvement","La logique des catégories"], correct:0, difficulty:3},
+  {q:"Que sont les catégories aristotéliciennes ?", a:["Les genres suprêmes de l'être","Les types de syllogismes","Les formes de gouvernement","Les vertus cardinales"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que la causalité selon Aristote ?", a:["La doctrine des quatre causes (matérielle, formelle, efficiente, finale)","Le principe de déterminisme","La relation cause-effet simple","L'enchaînement nécessaire"], correct:0, difficulty:2},
+  {q:"Quel est le problème des universaux ?", a:["La question de l'existence réelle des concepts généraux","Le statut de la vérité","La nature du temps","L'origine du mal"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le réalisme dans le débat des universaux ?", a:["La position que les universaux existent réellement","La négation des universaux","La réduction des universaux à des mots","L'identification des universaux à des idées"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le nominalisme ?", a:["La doctrine que seuls les particuliers existent, les universaux sont des noms","La croyance en la réalité des idées","L'affirmation de l'existence divine","La théorie de la substance unique"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le conceptualisme ?", a:["La position que les universaux existent dans l'esprit","Le rejet de tout concept général","L'affirmation de la réalité externe des idées","La doctrine de l'innéisme"], correct:0, difficulty:2},
+  {q:"Quelle est la distinction entre nécessaire et contingent ?", a:["Ce qui ne peut pas être autrement vs ce qui peut être autrement","Le certain et le probable","L'éternel et le temporel","L'absolu et le relatif"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le principe de raison suffisante selon Leibniz ?", a:["Rien n'existe sans une raison qui explique pourquoi il est ainsi","Tout a une cause matérielle","L'univers est rationnel","Dieu existe nécessairement"], correct:0, difficulty:3},
+  {q:"Que sont les monades selon Leibniz ?", a:["Les substances simples sans parties qui constituent la réalité","Les atomes matériels","Les idées divines","Les formes substantielles"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que la distinction leibnizienne entre vérités de fait et vérités de raison ?", a:["Contingentes vs nécessaires","Empiriques vs a priori","Subjectives vs objectives","Relatives vs absolues"], correct:0, difficulty:2},
+  {q:"Quel est le problème métaphysique de l'identité ?", a:["Ce qui fait qu'une chose reste elle-même à travers le temps","La définition de soi","La conscience de soi","La mémoire personnelle"], correct:0, difficulty:2},
+  {q:"Qu'est-ce que le problème de l'individuation ?", a:["Ce qui fait qu'un individu est cet individu et pas un autre","La formation de la personnalité","Le développement de l'identité","La différenciation sociale"], correct:0, difficulty:3},
+  {q:"Quelle est la théorie de la substance de Spinoza ?", a:["Il n'y a qu'une seule substance, Dieu ou la Nature","La multiplicité des substances","Les substances matérielles seulement","Les substances spirituelles uniquement"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que l'idéalisme transcendantal de Kant ?", a:["La doctrine que nous ne connaissons que les phénomènes, pas les noumènes","L'affirmation que tout est dans l'esprit","La négation du monde extérieur","La réduction de la réalité aux idées"], correct:0, difficulty:3},
+  {q:"Que sont les noumènes selon Kant ?", a:["Les choses en soi, inconnaissables","Les phénomènes","Les catégories de l'entendement","Les formes a priori de la sensibilité"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que la métaphysique comme science selon Kant ?", a:["Impossible car elle dépasse les limites de l'expérience possible","La reine des sciences","La fondation de la physique","La connaissance des premiers principes"], correct:0, difficulty:3},
+  {q:"Quel est le statut métaphysique du temps selon Heidegger ?", a:["L'être est temporel","Le temps est une illusion","Le temps est objectif","Le temps est cyclique"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que l'être-pour-la-mort selon Heidegger ?", a:["La compréhension de la mort comme possibilité la plus propre de l'être","La peur de la mort","La négation de la mort","L'acceptation résignée"], correct:0, difficulty:3},
+  {q:"Quelle est la différence entre ontique et ontologique ?", a:["L'étant concret vs l'être en tant qu'être","Le réel vs l'idéal","Le matériel vs le spirituel","L'empirique vs le transcendantal"], correct:0, difficulty:3},
+  {q:"Qu'est-ce que la déconstruction en métaphysique ?", a:["La mise en question des oppositions métaphysiques traditionnelles","La destruction de la philosophie","La construction de nouveaux systèmes","L'abandon de toute métaphysique"], correct:0, difficulty:3},
+  {q:"Quel est le rapport entre métaphysique et physique aujourd'hui ?", a:["Dialogue sur les questions fondamentales de la réalité","Opposition irréductible","Subordination de la métaphysique","Indifférence mutuelle"], correct:0, difficulty:2}
+],
+// À ajouter dans votre tableau questionsData (par exemple à l'indice 21)
+[
+  // Atomistique - 30 questions
+  {q:"Quelle est la configuration électronique du carbone (Z=6) ?", a:["1s² 2s² 2p²","1s² 2s² 2p⁴","1s² 2s² 2p⁶","1s² 2s¹ 2p³"], correct:0, difficulty:1},
+  {q:"Quel est le nombre quantique magnétique (m) pour une orbitale d ?", a:["-2, -1, 0, +1, +2","-1, 0, +1","0 seulement","-3, -2, -1, 0, +1, +2, +3"], correct:0, difficulty:2},
+  {q:"Selon le principe d'exclusion de Pauli :", a:["Deux électrons ne peuvent avoir les 4 nombres quantiques identiques","Les électrons s'apparient toujours","Les orbitales se remplissent dans l'ordre croissant d'énergie","Les électrons ont un spin demi-entier"], correct:0, difficulty:2},
+  {q:"Quelle est la règle de Hund ?", a:["Les électrons se répartissent d'abord séparément dans les orbitales dégénérées","Les électrons s'apparient immédiatement","Les orbitales s se remplissent avant les orbitales p","L'électron occupe l'orbitale de plus basse énergie"], correct:0, difficulty:2},
+  {q:"Combien d'électrons maximum peut contenir la couche N (n=4) ?", a:["32","8","18","50"], correct:0, difficulty:2},
+  {q:"Quelle est la configuration électronique de l'ion Fe³⁺ ?", a:["[Ar] 3d⁵","[Ar] 3d⁶","[Ar] 4s² 3d³","[Ar] 4s¹ 3d⁵"], correct:0, difficulty:3},
+  {q:"Quel élément a la configuration électronique [Kr] 5s² 4d¹⁰ 5p³ ?", a:["Antimoine (Sb)","Tellure (Te)","Étain (Sn)","Indium (In)"], correct:0, difficulty:2},
+  {q:"Quelle est la valeur du spin électronique ?", a:["±1/2","0 ou 1","-1, 0, +1","±1"], correct:0, difficulty:1},
+  {q:"Selon la règle de Klechkowski, quelle orbitale se remplit après 4p ?", a:["5s","4d","5p","4f"], correct:0, difficulty:3},
+  {q:"Quel est l'ordre de remplissage des orbitales selon la règle de Madelung ?", a:["1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p","1s 2s 2p 3s 3p 3d 4s 4p 4d 4f 5s 5p 5d 5f","1s 2s 3s 4s 5s 6s 7s 2p 3p 4p 5p 6p 7p 3d 4d 5d 6d 4f 5f","Alphabetique"], correct:0, difficulty:2},
+  {q:"Quelle est la configuration électronique du chrome (Z=24) qui présente une exception ?", a:["[Ar] 4s¹ 3d⁵","[Ar] 4s² 3d⁴","[Ar] 4s² 3d⁴ 4p⁶","[Ar] 4s⁰ 3d⁶"], correct:0, difficulty:3},
+  {q:"Combien d'orbitales y a-t-il dans une sous-couche f ?", a:["7","5","3","1"], correct:0, difficulty:2},
+  {q:"Quels sont les nombres quantiques possibles pour un électron dans une orbitale 2p ?", a:["n=2, l=1, m=-1,0,+1","n=2, l=0, m=0","n=2, l=2, m=-2,-1,0,+1,+2","n=1, l=1, m=-1,0,+1"], correct:0, difficulty:2},
+  {q:"Quelle est la configuration électronique du cuivre (Z=29) ?", a:["[Ar] 4s¹ 3d¹⁰","[Ar] 4s² 3d⁹","[Ar] 4s² 3d⁸ 4p¹","[Ar] 4s⁰ 3d¹⁰ 4p¹"], correct:0, difficulty:2},
+  {q:"Quel principe explique la stabilité des couches électroniques complètes ?", a:["Règle de l'octet","Principe de Pauli","Règle de Hund","Principe d'incertitude"], correct:0, difficulty:1},
+  {q:"Combien d'électrons non appariés possède l'atome d'oxygène (Z=8) dans son état fondamental ?", a:["2","0","1","4"], correct:0, difficulty:2},
+  {q:"Quelle est la signification du nombre quantique secondaire (l) ?", a:["La forme de l'orbitale","La taille de l'orbitale","L'orientation spatiale","Le spin de l'électron"], correct:0, difficulty:2},
+  {q:"Quel élément a la plus haute énergie d'ionisation dans la période 3 ?", a:["Argon (Ar)","Chlore (Cl)","Soufre (S)","Silicium (Si)"], correct:0, difficulty:2},
+  {q:"Quelle est la configuration électronique du molybdène (Z=42) ?", a:["[Kr] 5s¹ 4d⁵","[Kr] 5s² 4d⁴","[Kr] 5s² 4d⁴ 5p⁶","[Kr] 5s⁰ 4d⁶"], correct:0, difficulty:3},
+  {q:"Selon le modèle des orbitales moléculaires, quel est l'ordre des orbitales pour O₂ ?", a:["σ1s σ*1s σ2s σ*2s σ2p π2p π*2p σ*2p","σ1s σ*1s σ2s σ*2s π2p σ2p π*2p σ*2p","σ1s σ2s σ*1s σ*2s σ2p π2p σ*2p π*2p","Toutes les réponses sont possibles"], correct:1, difficulty:4},
+  {q:"Quelle est la théorie qui explique la forme tétraédrique de CH₄ ?", a:["Hybridation sp³","Règle de Hund","Principe de Pauli","Théorie des bandes"], correct:0, difficulty:2},
+  {q:"Combien d'électrons de valence possède l'élément de configuration [Ne] 3s² 3p⁵ ?", a:["7","5","2","8"], correct:0, difficulty:1},
+  {q:"Quelle est la configuration électronique de l'ion S²⁻ ?", a:["[Ne] 3s² 3p⁶","[Ne] 3s² 3p⁴","[Ar]","[Ne] 3s¹ 3p⁵"], correct:0, difficulty:2},
+  {q:"Quel nombre quantique décrit le spin de l'électron ?", a:["s","m","l","n"], correct:0, difficulty:1},
+  {q:"Quelle est la règle de stabilité des semi-couches d et f ?", a:["d⁵ et f⁷ sont stables","d¹⁰ et f¹⁴ sont stables","d⁵ et f¹⁴ sont stables","d¹⁰ et f⁷ sont stables"], correct:2, difficulty:3},
+  {q:"Quel physicien a proposé le principe d'exclusion ?", a:["Wolfgang Pauli","Niels Bohr","Erwin Schrödinger","Werner Heisenberg"], correct:0, difficulty:1},
+  {q:"Combien d'orbitales moléculaires liantes y a-t-il dans la molécule N₂ ?", a:["5","3","7","4"], correct:0, difficulty:4},
+  {q:"Quelle est la configuration électronique du palladium (Z=46) qui présente une exception ?", a:["[Kr] 4d¹⁰","[Kr] 5s² 4d⁸","[Kr] 5s¹ 4d⁹","[Kr] 5s⁰ 4d¹⁰"], correct:0, difficulty:3},
+  {q:"Quelle est l'hybridation de l'atome de carbone dans CO₂ ?", a:["sp","sp²","sp³","sp³d"], correct:0, difficulty:2},
+  {q:"Selon la théorie VSEPR, quelle est la géométrie de NH₃ ?", a:["Pyramidale à base trigonale","Tétraédrique","Linéaire","Plane trigonale"], correct:0, difficulty:2}
+],
+// Thermodynamique - 30 questions (à ajouter dans questionsData, par exemple à l'indice 22)
+[
+  {q:"Quelle est la première loi de la thermodynamique ?", a:["Conservation de l'énergie","L'entropie tend vers un maximum","L'énergie ne peut être créée ni détruite","Le zéro absolu est inaccessible"], correct:0, difficulty:1},
+  {q:"Quelle est l'unité SI de l'entropie ?", a:["Joule par Kelvin (J/K)","Joule (J)","Watt (W)","Pascal (Pa)"], correct:0, difficulty:1},
+  {q:"Quelle loi énonce que l'entropie d'un système isolé ne peut que croître ?", a:["Deuxième principe de la thermodynamique","Premier principe","Loi zéro","Troisième principe"], correct:0, difficulty:1},
+  {q:"Quelle est la définition de l'enthalpie (H) ?", a:["H = U + PV","H = U - TS","H = Q - W","H = U + TS"], correct:0, difficulty:2},
+  {q:"Quelle est la relation fondamentale de la thermodynamique ?", a:["dU = TdS - PdV","dU = Q + W","dU = TdS + PdV","dU = H - PV"], correct:0, difficulty:3},
+  {q:"Quelle est la valeur du travail effectué lors d'une transformation isochore ?", a:["W = 0","W = PΔV","W = nRT ln(Vf/Vi)","W = ΔU"], correct:0, difficulty:2},
+  {q:"Quelle est l'expression de l'entropie pour une transformation réversible ?", a:["ΔS = ∫(dQ_rev/T)","ΔS = Q/T","ΔS = ΔH/T","ΔS = nR ln(Vf/Vi)"], correct:0, difficulty:2},
+  {q:"Quelle est la définition de la capacité thermique à volume constant ?", a:["Cv = (∂U/∂T)v","Cv = (∂H/∂T)p","Cv = ΔU/ΔT","Cv = Q/ΔT"], correct:0, difficulty:2},
+  {q:"Quelle est la relation entre Cp et Cv pour un gaz parfait ?", a:["Cp - Cv = nR","Cp + Cv = nR","Cp/Cv = nR","Cp = Cv"], correct:0, difficulty:2},
+  {q:"Quelle transformation se fait à température constante ?", a:["Transformation isotherme","Transformation adiabatique","Transformation isobare","Transformation isochore"], correct:0, difficulty:1},
+  {q:"Quelle est l'expression du travail pour une détente isotherme réversible d'un gaz parfait ?", a:["W = nRT ln(Vf/Vi)","W = PΔV","W = 0","W = ΔU"], correct:0, difficulty:2},
+  {q:"Quelle est la définition de l'énergie libre de Gibbs ?", a:["G = H - TS","G = U + PV","G = U - TS","G = H + TS"], correct:0, difficulty:2},
+  {q:"Quelle condition détermine la spontanéité d'une transformation à T et P constantes ?", a:["ΔG < 0","ΔS > 0","ΔH < 0","ΔU < 0"], correct:0, difficulty:2},
+  {q:"Quelle est la valeur de l'entropie à 0 K selon le troisième principe ?", a:["S = 0","S = constante","S = infinie","S = nR"], correct:0, difficulty:2},
+  {q:"Quelle est l'expression de l'efficacité d'un moteur de Carnot ?", a:["η = 1 - Tfroid/Tchaud","η = W/Qchaud","η = Qfroid/Qchaud","η = Tchaud/(Tchaud - Tfroid)"], correct:0, difficulty:2},
+  {q:"Quelle transformation n'échange pas de chaleur avec le milieu extérieur ?", a:["Transformation adiabatique","Transformation isotherme","Transformation isobare","Transformation isochore"], correct:0, difficulty:1},
+  {q:"Quelle est la relation de Maxwell dérivée de l'énergie libre de Helmholtz ?", a:["(∂S/∂V)T = (∂P/∂T)v","(∂T/∂P)s = (∂V/∂S)p","(∂S/∂P)T = -(∂V/∂T)p","(∂T/∂V)s = -(∂P/∂S)v"], correct:0, difficulty:4},
+  {q:"Quelle est la définition du coefficient de Joule-Thomson ?", a:["μ = (∂T/∂P)H","μ = (∂P/∂T)v","μ = (∂V/∂T)p","μ = (∂H/∂P)T"], correct:0, difficulty:3},
+  {q:"Quelle est l'expression de la variation d'enthalpie pour un gaz parfait ?", a:["ΔH = ∫Cp dT","ΔH = ∫Cv dT","ΔH = Qp","ΔH = ΔU + PΔV"], correct:0, difficulty:2},
+  {q:"Quelle est la relation de Clapeyron pour les changements de phase ?", a:["dP/dT = ΔS/ΔV","dP/dT = ΔH/TΔV","dT/dP = ΔV/ΔS","dP/dT = ΔU/ΔV"], correct:1, difficulty:3},
+  {q:"Quelle est la définition de la fugacité ?", a:["Mesure de la tendance à s'échapper d'un gaz réel","Pression partielle d'un gaz parfait","Coefficient d'activité","Potentiel chimique"], correct:0, difficulty:3},
+  {q:"Quelle est l'expression du potentiel chimique ?", a:["μ = (∂G/∂n)T,P","μ = (∂U/∂n)S,V","μ = (∂H/∂n)S,P","μ = (∂A/∂n)T,V"], correct:0, difficulty:3},
+  {q:"Quelle est la condition d'équilibre entre deux phases ?", a:["μ₁ = μ₂","P₁ = P₂","T₁ = T₂","G₁ = G₂"], correct:0, difficulty:2},
+  {q:"Quelle est la définition de la fonction de partition canonique ?", a:["Z = Σ exp(-Ei/kT)","Z = Σ Ei exp(-Ei/kT)","Z = Π (1 - exp(-hν/kT))⁻¹","Z = N!/(N-n)!"], correct:0, difficulty:4},
+  {q:"Quelle est la relation entre l'énergie interne et la fonction de partition ?", a:["U = kT² (∂lnZ/∂T)v","U = - (∂lnZ/∂β)v","U = NkT² (∂lnZ/∂T)","U = Z kT"], correct:0, difficulty:4},
+  {q:"Quelle est l'expression de l'entropie de Boltzmann ?", a:["S = k ln W","S = Q/T","S = ∫dQ_rev/T","S = (U - A)/T"], correct:0, difficulty:3},
+  {q:"Quelle est la définition de la température thermodynamique ?", a:["1/T = (∂S/∂U)v","T = (∂U/∂S)v","T = PV/nR","T = U/Cv"], correct:0, difficulty:3},
+  {q:"Quelle est l'expression du travail maximum utile ?", a:["W_max = -ΔG","W_max = -ΔA","W_max = -ΔU","W_max = -ΔH"], correct:0, difficulty:3},
+  {q:"Quelle est la relation de Gibbs-Duhem ?", a:["SdT - VdP + Σ n_i dμ_i = 0","TdS - PdV + Σ μ_i dn_i = 0","dU = TdS - PdV","dG = -SdT + VdP"], correct:0, difficulty:4},
+  {q:"Quelle est la définition de l'énergie libre de Helmholtz ?", a:["A = U - TS","A = H - TS","A = U + PV","A = G - PV"], correct:0, difficulty:2}
+]
+];
+
+let currentPartie = 0;
+let currentQuestion = 0;
+let roses = 0;
+const maxRoses = 10000;
+let baseTime = 15;
+let timer = null;
+let timeLeft = baseTime;
+let fiftyFiftyUsed = false;
+let extraTimeUsed = false;
+let currentAnswersObjects = [];
+let currentCorrectIndex = 0;
+let warningPlayed = false;
+let isPaused = false;
+let gameStarted = false;
+
+const startBtn = document.getElementById('startBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const stopBtn = document.getElementById('stopBtn');
+const questionEl = document.getElementById('question');
+const answersEl = document.getElementById('answers');
+const rosesEl = document.getElementById('roses');
+const progressEl = document.getElementById('progress');
+const timeEl = document.getElementById('time');
+const difficultyEl = document.getElementById('difficulty');
+const currentQEl = document.getElementById('currentQ');
+const totalQEl = document.getElementById('totalQ');
+const probEl = document.getElementById('prob');
+const fiftyFiftyBtn = document.getElementById('fiftyFifty');
+const extraTimeBtn = document.getElementById('extraTime');
+const themeSelect = document.getElementById('themeSelect');
+const themeInfo = document.getElementById('themeInfo');
+const initialTimerInput = document.getElementById('initialTimer');
+
+const correctSound = document.getElementById('correctSound');
+const wrongSound = document.getElementById('wrongSound');
+const clickSound = document.getElementById('clickSound');
+const warningSound = document.getElementById('warningSound');
+
+const themeNames = [
+  "Mathématiques (Dérivées & Primitives)","Probabilités & Statistiques","Biologie (ADN & Génétique)","Géologie",
+  "Chimie Inorganique","Chimie Organique","Cinétique Chimique","Physique (Cinématique & Forces)",
+  "Électromagnétisme & Électrostatique","Ondes","Équations Mathématiques","Informatique",
+  "Mécanique Quantique","Astronomie & Astrophysique","Grammaire Française","Lois Françaises & Sénégalaises",
+  "Finance & Économie","Religions","Animaux","Logique","Méthaphysique","Atomistique","Thermodynamique"
+];
+
+// Les fonctions du jeu
+startBtn.addEventListener('click', startGame);
+stopBtn.addEventListener('click', collectRoses);
+pauseBtn.addEventListener('click', togglePause);
+fiftyFiftyBtn.addEventListener('click', useFiftyFifty);
+extraTimeBtn.addEventListener('click', useExtraTime);
+themeSelect.addEventListener('change', changeTheme);
+initialTimerInput.addEventListener('change', updateBaseTime);
+
+function probabilityFromDifficulty(d){
+  switch(d){
+    case 1: return 90;
+    case 2: return 75;
+    case 3: return 55;
+    case 4: return 35;
+    case 5: return 15;
+    default: return 60;
+  }
+}
+
+function updateBaseTime(){
+  baseTime = parseInt(initialTimerInput.value) || 15;
+  timeLeft = baseTime;
+  timeEl.textContent = timeLeft;
+}
+
+function changeTheme(){
+  currentPartie = parseInt(themeSelect.value);
+  themeInfo.textContent = `Thème : ${themeNames[currentPartie] || 'Thème'}`;
+  resetGame();
+}
+
+function startGame(){
+  clickSound.play();
+  gameStarted = true;
+
+  if(!questionsData[currentPartie] || questionsData[currentPartie].length === 0){
+    alert("Ce thème n'a pas de questions. Choisissez un autre thème.");
+    return;
+  }
+
+  startBtn.style.display = 'none';
+  pauseBtn.style.display = 'inline-block';
+  stopBtn.style.display = 'inline-block';
+  currentQuestion = 0;
+  roses = 0;
+  rosesEl.textContent = roses;
+  fiftyFiftyUsed = false;
+  extraTimeUsed = false;
+  isPaused = false;
+  updateLifelines();
+  showQuestion();
+}
+
+function showQuestion(){
+  clearInterval(timer);
+  baseTime = parseInt(initialTimerInput.value) || 15;
+  timeLeft = baseTime;
+  warningPlayed = false;
+  isPaused = false;
+  pauseBtn.textContent = 'Pause';
+
+  const themeList = questionsData[currentPartie];
+  if(!themeList || themeList.length === 0){
+    questionEl.textContent = "Aucune question pour ce thème.";
+    answersEl.innerHTML = '';
+    totalQEl.textContent = '0';
+    currentQEl.textContent = '0';
+    progressEl.style.height = '0%';
+    timeEl.textContent = timeLeft;
+    probEl.textContent = '--';
+    return;
+  }
+
+  if(currentQuestion < 0) currentQuestion = 0;
+  if(currentQuestion >= themeList.length) currentQuestion = themeList.length - 1;
+
+  const q = themeList[currentQuestion];
+
+  const difficulty = q.difficulty || 2;
+  if (difficulty >= 5) timeLeft = Math.min(35, baseTime + 10);
+  else if (difficulty >= 4) timeLeft = Math.min(28, baseTime + 7);
+  else if (difficulty >= 3) timeLeft = Math.min(22, baseTime + 4);
+  else timeLeft = baseTime;
+
+  timeEl.textContent = timeLeft;
+  probEl.textContent = probabilityFromDifficulty(difficulty) + '%';
+
+  timer = setInterval(()=>{
+    if(isPaused) return;
+    timeLeft--;
+    timeEl.textContent = timeLeft;
+    if(timeLeft === 5 && !warningPlayed){
+      warningSound.play();
+      warningPlayed = true;
+    }
+    if(timeLeft <= 0){
+      clearInterval(timer);
+      showTimeUpMessage();
+    }
+  },1000);
+
+  questionEl.textContent = q.q;
+  answersEl.innerHTML = '';
+
+  currentAnswersObjects = (q.a || []).map((text, idx) => ({ text: text, isCorrect: idx === q.correct }));
+  while(currentAnswersObjects.length < 2) currentAnswersObjects.push({ text: "Option", isCorrect:false });
+
+  shuffleArray(currentAnswersObjects);
+
+  currentCorrectIndex = currentAnswersObjects.findIndex(o=>o.isCorrect);
+  if(currentCorrectIndex === -1) currentCorrectIndex = 0;
+
+  const letters = ['A','B','C','D','E','F'];
+  currentAnswersObjects.forEach((ansObj, index)=>{
+    const btn = document.createElement('button');
+    btn.classList.add('answer');
+
+    const content = document.createElement('div');
+    content.style.display = 'flex';
+    content.style.alignItems = 'center';
+
+    const letterSpan = document.createElement('span');
+    letterSpan.classList.add('answer-letter');
+    letterSpan.textContent = letters[index] || '';
+
+    const textSpan = document.createElement('span');
+    textSpan.textContent = ansObj.text;
+
+    content.appendChild(letterSpan);
+    content.appendChild(textSpan);
+    btn.appendChild(content);
+
+    btn.addEventListener('click', ()=>{
+      clickSound.play();
+      if(isPaused) return;
+      checkAnswer(index);
+    });
+    answersEl.appendChild(btn);
+  });
+
+  const difficultyNames = ["Facile","Moyen","Difficile","Expert","Maître"];
+  difficultyEl.textContent = difficultyNames[Math.max(0, Math.min(4, difficulty-1))] || "Facile";
+
+  currentQEl.textContent = currentQuestion + 1;
+  totalQEl.textContent = questionsData[currentPartie].length;
+
+  updateProgress();
+}
+
+// RENDRE checkAnswer ASYNCHRONE POUR AVOIR LE AWAIT SUR LES PROMPTS
+async function checkAnswer(selected){
+  clearInterval(timer);
+  if(selected === currentCorrectIndex){
+    correctSound.play();
+
+    const q = questionsData[currentPartie][currentQuestion];
+    const roseMultiplier = q.difficulty || 1;
+    roses += 10 * roseMultiplier;
+    if(roses > maxRoses) roses = maxRoses;
+    rosesEl.textContent = roses;
+    currentQuestion++;
+
+    if(currentQuestion >= questionsData[currentPartie].length){
+      alert(`Bravo ! Vous avez terminé la partie et gagné ${roses} roses !`);
+      let next = currentPartie + 1;
+      while(next < questionsData.length && (!questionsData[next] || questionsData[next].length === 0)) next++;
+      if(next >= questionsData.length){
+        alert(`Félicitations ! Vous avez terminé toutes les parties disponibles ! Total roses : ${roses}`);
+        resetGame();
+      } else {
+        currentPartie = next;
+        if(document.querySelector(`#themeSelect option[value="${currentPartie}"]`)){
+          themeSelect.value = currentPartie;
+        }
+        currentQuestion = 0;
+        themeInfo.textContent = `Thème : ${themeNames[currentPartie] || ''}`;
+        showQuestion();
+      }
+    } else {
+      showQuestion();
+    }
+  } else {
+    wrongSound.play();
+    // AWAIT la réponse asynchrone du dialogue
+    await showWrongAnswerMessage();
+  }
+}
+
+async function showWrongAnswerMessage() {
+  const correctAnswer = currentAnswersObjects[currentCorrectIndex].text;
+  const currentTheme = themeNames[currentPartie] || 'ce thème';
+  
+  const message = `Mauvaise réponse ! 😔\n\nLa bonne réponse était : ${correctAnswer}\n\nVous aviez accumulé ${roses} roses. Vous avez tout perdu.\n\nQue souhaitez-vous faire ?`;
+
+  const userChoice = await confirmCustom(
+    message,
+    "Recommencer depuis le début",
+    "Continuer avec la prochaine question"
+  );
+  
+  if (userChoice === 'restart') {
+    resetGame();
+  } else {
+    currentQuestion++;
+    if (currentQuestion >= questionsData[currentPartie].length) {
+      currentQuestion = 0;
+      alert(`Vous avez terminé ${currentTheme} ! Vous conservez vos ${roses} roses.`);
+    }
+    showQuestion();
+  }
+}
+
+async function showTimeUpMessage() {
+  const correctAnswer = currentAnswersObjects[currentCorrectIndex].text;
+  const currentTheme = themeNames[currentPartie] || 'ce thème';
+  
+  const message = `Temps écoulé ! ⏰\n\nLa bonne réponse était : ${correctAnswer}\n\nVous aviez accumulé ${roses} roses.\n\nQue souhaitez-vous faire ?`;
+
+  const userChoice = await confirmCustom(
+    message,
+    "Recommencer depuis le début",
+    "Continuer avec la prochaine question"
+  );
+  
+  if (userChoice === 'restart') {
+    resetGame();
+  } else {
+    currentQuestion++;
+    if (currentQuestion >= questionsData[currentPartie].length) {
+      currentQuestion = 0;
+      alert(`Vous avez terminé ${currentTheme} ! Vous conservez vos ${roses} roses.`);
+    }
+    showQuestion();
+  }
+}
+
+function confirmCustom(message, btn1Text, btn2Text) {
+  return new Promise((resolve) => {
+    const overlay = document.createElement('div');
+    overlay.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    `;
+    
+    const dialog = document.createElement('div');
+    dialog.style.cssText = `
+      background: linear-gradient(135deg, #1a1a2e 0%, #162447 100%);
+      padding: 30px;
+      border-radius: 12px;
+      border: 2px solid #e43f5a;
+      color: white;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 0 30px rgba(0,0,0,0.9);
+    `;
+    
+    const messageEl = document.createElement('div');
+    messageEl.style.cssText = `
+      font-size: 1.2em;
+      margin-bottom: 25px;
+      line-height: 1.5;
+      white-space: pre-line;
+    `;
+    messageEl.textContent = message;
+    
+    const buttonsContainer = document.createElement('div');
+    buttonsContainer.style.cssText = `
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    `;
+    
+    const btn1 = document.createElement('button');
+    btn1.textContent = btn1Text;
+    btn1.style.cssText = `
+      padding: 12px 25px;
+      background: #e43f5a;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 1.1em;
+      cursor: pointer;
+      flex: 1;
+      min-width: 140px;
+    `;
+    btn1.onclick = () => {
+      document.body.removeChild(overlay);
+      resolve('restart');
+    };
+    
+    const btn2 = document.createElement('button');
+    btn2.textContent = btn2Text;
+    btn2.style.cssText = `
+      padding: 12px 25px;
+      background: #1f4068;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 1.1em;
+      cursor: pointer;
+      flex: 1;
+      min-width: 140px;
+    `;
+    btn2.onclick = () => {
+      document.body.removeChild(overlay);
+      resolve('continue');
+    };
+    
+    buttonsContainer.appendChild(btn1);
+    buttonsContainer.appendChild(btn2);
+    dialog.appendChild(messageEl);
+    dialog.appendChild(buttonsContainer);
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+    
+    btn1.focus();
+  });
+}
+
+function useFiftyFifty(){
+  if(fiftyFiftyUsed) return;
+  clickSound.play();
+  fiftyFiftyUsed = true;
+  updateLifelines();
+
+  const wrong = [];
+  for(let i=0;i<currentAnswersObjects.length;i++){
+    if(!currentAnswersObjects[i].isCorrect) wrong.push(i);
+  }
+  if(wrong.length === 0) return;
+
+  shuffleArray(wrong);
+  const maxToHide = Math.max(0, currentAnswersObjects.length - 2);
+  const toHide = wrong.slice(0, maxToHide);
+  const btns = document.querySelectorAll('.answer');
+  toHide.forEach(i=>{
+    if(btns[i]){
+      btns[i].style.opacity = '0.3';
+      btns[i].style.pointerEvents = 'none';
+    }
+  });
+}
+
+function useExtraTime(){
+  if(extraTimeUsed) return;
+  clickSound.play();
+  extraTimeUsed = true;
+  updateLifelines();
+  timeLeft += 10;
+  timeEl.textContent = timeLeft;
+}
+
+function updateLifelines(){
+  fiftyFiftyBtn.disabled = fiftyFiftyUsed;
+  extraTimeBtn.disabled = extraTimeUsed;
+  fiftyFiftyBtn.textContent = fiftyFiftyUsed ? "50:50 (Utilisé)" : "50:50";
+  extraTimeBtn.textContent = extraTimeUsed ? "+10s (Utilisé)" : "+10s";
+}
+
+function collectRoses(){
+  alert(`Vous avez récupéré ${roses} roses !`);
+  resetGame();
+}
+
+function resetGame(){
+  startBtn.style.display = 'inline-block';
+  pauseBtn.style.display = 'none';
+  stopBtn.style.display = 'none';
+  pauseBtn.textContent = 'Pause';
+  questionEl.textContent = 'Cliquez sur "Commencer" pour jouer !';
+  answersEl.innerHTML = '';
+  progressEl.style.height = '0%';
+  timeEl.textContent = baseTime;
+  
+  // RÉINITIALISATION COMPLÈTE
+  currentQuestion = 0;
+  currentPartie = parseInt(themeSelect.value);
+  roses = 0;
+  rosesEl.textContent = roses;
+  difficultyEl.textContent = 'Facile';
+  currentQEl.textContent = '0';
+  totalQEl.textContent = questionsData[currentPartie] ? questionsData[currentPartie].length : 0;
+  probEl.textContent = '--';
+  fiftyFiftyUsed = false;
+  extraTimeUsed = false;
+  isPaused = false;
+  gameStarted = false;
+  
+  updateLifelines();
+  clearInterval(timer);
+  timer = null;
+  
+  themeInfo.textContent = `Thème : ${themeNames[currentPartie] || ''}`;
+}
+
+function updateProgress(){
+  const total = questionsData[currentPartie] ? questionsData[currentPartie].length : 0;
+  if(total === 0){ progressEl.style.height = '0%'; return; }
+  const percent = Math.round((currentQuestion / total) * 100);
+  progressEl.style.height = percent + '%';
+}
+
+function togglePause(){
+  if(!timer && !isPaused) return;
+  isPaused = !isPaused;
+  if(isPaused){
+    pauseBtn.textContent = 'Reprendre';
+    clearInterval(timer);
+    timer = null;
+  } else {
+    pauseBtn.textContent = 'Pause';
+    warningPlayed = timeLeft <= 5 ? true : false;
+    timer = setInterval(()=>{
+      if(isPaused) return;
+      timeLeft--;
+      timeEl.textContent = timeLeft;
+      if(timeLeft === 5 && !warningPlayed){
+        warningSound.play();
+        warningPlayed = true;
+      }
+      if(timeLeft <= 0){
+        clearInterval(timer);
+        showTimeUpMessage();
+      }
+    },1000);
+  }
+}
+
+function shuffleArray(array){
+  for(let i=array.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [array[i],array[j]] = [array[j],array[i]];
+  }
+  return array;
+}
+
+(function init(){
+  totalQEl.textContent = questionsData[parseInt(themeSelect.value)] ? questionsData[parseInt(themeSelect.value)].length : 0;
+  themeInfo.textContent = `Thème : ${themeNames[parseInt(themeSelect.value)] || ''}`;
+  timeEl.textContent = baseTime;
+  probEl.textContent = '--';
+})();
+</script>
+</body>
+</html>
